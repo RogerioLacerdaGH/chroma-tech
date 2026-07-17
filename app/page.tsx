@@ -1,65 +1,401 @@
-import Image from "next/image";
+import { ScatterCarousel } from "./components/ScatterCarousel";
+import { FanCarousel } from "./components/FanCarousel";
+import { Intro } from "./components/Intro";
+import { SERVICES, WHATSAPP_URL } from "./components/content";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Intro />
+      <Header />
+      <main>
+        <Hero />
+        <Marquee />
+        <ServicesSection />
+        <ProcessSection />
+        <FounderSection />
+        <ContactSection />
       </main>
+      <Footer />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function Prism() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden>
+      <path d="M12 3 L21 19 H3 Z" stroke="url(#pg)" strokeWidth="1.4" />
+      <defs>
+        <linearGradient id="pg" x1="0" y1="0" x2="24" y2="24">
+          <stop offset="0" stopColor="#ff3b6b" />
+          <stop offset="0.5" stopColor="#3bffa8" />
+          <stop offset="1" stopColor="#a83bff" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+function Header() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a href="#top" className="flex items-center gap-2.5">
+          <Prism />
+          <span className="font-display text-lg font-semibold tracking-tight lowercase">
+            chroma
+          </span>
+        </a>
+        <nav className="hidden items-center gap-8 font-mono text-[12px] tracking-[0.15em] text-muted md:flex">
+          <a href="#servicos" className="rgb-split transition hover:text-text">
+            SERVIÇOS
+          </a>
+          <a href="#processo" className="rgb-split transition hover:text-text">
+            PROCESSO
+          </a>
+          <a href="#fundador" className="rgb-split transition hover:text-text">
+            FUNDADOR
+          </a>
+        </nav>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-[12px] tracking-[0.15em] transition hover:border-white/40"
+        >
+          WHATSAPP →
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  const stats = [
+    ["< 2 sem", "Ao primeiro agente no ar"],
+    ["0", "Intermediários"],
+    ["24/7", "Rodando sem intervenção"],
+  ];
+  return (
+    <section
+      id="top"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <p className="rise font-mono text-[12px] tracking-[0.3em] text-muted">
+          CHROMA TECH · AGENTES DE IA & AUTOMAÇÃO
+        </p>
+        <h1
+          className="kinetic mt-6"
+          style={{ fontSize: "clamp(2.4rem, 8vw, 7rem)" }}
+        >
+          <span className="rise block" style={{ animationDelay: "0.05s" }}>
+            Agentes de IA e automações
+          </span>
+          <span
+            className="rise block spectrum-text"
+            style={{ animationDelay: "0.15s" }}
+          >
+            que trabalham por você.
+          </span>
+        </h1>
+        <div className="mt-10 flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <p
+            className="rise max-w-md text-lg leading-relaxed text-muted"
+            style={{ animationDelay: "0.25s" }}
+          >
+            Agentes, chatbots e integrações sob medida. Engenharia de verdade,
+            contato direto com o fundador.
+          </p>
+          <a
+            href="#servicos"
+            className="rise group inline-flex items-center gap-3 self-start font-mono text-[13px] tracking-[0.15em]"
+            style={{ animationDelay: "0.35s" }}
+          >
+            <span className="rgb-split">VER OS SERVIÇOS</span>
+            <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition group-hover:translate-y-1 group-hover:border-white/50">
+              ↓
+            </span>
+          </a>
+        </div>
+
+        {/* diferenciais honestos (não são métricas de resultado inventadas) */}
+        <div
+          className="rise mt-14 grid max-w-3xl grid-cols-1 gap-8 border-t border-white/8 pt-8 sm:grid-cols-3"
+          style={{ animationDelay: "0.45s" }}
+        >
+          {stats.map(([big, label]) => (
+            <div key={big}>
+              <div className="font-display spectrum-text text-3xl font-bold">
+                {big}
+              </div>
+              <div className="mt-1 text-sm leading-snug text-muted">
+                {label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const words = [
+    "AUTOMAÇÕES",
+    "AGENTES DE IA",
+    "SOFTWARE",
+    "GESTÃO",
+    "AGENDAS",
+    "INTEGRAÇÕES",
+    "CHATBOTS",
+    "RPA",
+  ];
+  return (
+    <div className="border-y border-white/5 py-6">
+      <div className="marquee-track">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex items-center">
+            {words.map((w) => (
+              <span key={w} className="flex items-center">
+                <span className="kinetic px-8 text-3xl text-white/80 sm:text-4xl">
+                  {w}
+                </span>
+                <span className="text-xl" style={{ color: "#3bffa8" }}>
+                  ✦
+                </span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
+  );
+}
+
+function SectionHead({
+  index,
+  kicker,
+  title,
+  desc,
+}: {
+  index: string;
+  kicker: string;
+  title: React.ReactNode;
+  desc: string;
+}) {
+  return (
+    <div className="mx-auto mb-14 max-w-7xl px-6">
+      <div className="flex items-baseline gap-4">
+        <span className="font-mono text-sm text-muted">{index}</span>
+        <hr className="spectrum-rule flex-1" />
+        <span className="font-mono text-[12px] tracking-[0.25em] text-muted">
+          {kicker}
+        </span>
+      </div>
+      <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <h2
+          className="kinetic max-w-2xl"
+          style={{ fontSize: "clamp(2rem, 5vw, 3.6rem)" }}
+        >
+          {title}
+        </h2>
+        <p className="max-w-sm text-muted">{desc}</p>
+      </div>
+    </div>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <section id="servicos" className="py-28">
+      <SectionHead
+        index="01"
+        kicker="SERVIÇOS"
+        title={
+          <>
+            O que a Chroma <span className="spectrum-text">constrói.</span>
+          </>
+        }
+        desc="Seis frentes de automação com IA."
+      />
+      <div className="px-6">
+        <ScatterCarousel />
+      </div>
+    </section>
+  );
+}
+
+function ProcessSection() {
+  return (
+    <section id="processo" className="py-28">
+      <SectionHead
+        index="02"
+        kicker="COMO FUNCIONA"
+        title={
+          <>
+            Da ideia ao ar, <span className="spectrum-text">em semanas.</span>
+          </>
+        }
+        desc="Da ideia ao ar, em quatro etapas."
+      />
+      <div className="px-6">
+        <FanCarousel />
+      </div>
+    </section>
+  );
+}
+
+function FounderSection() {
+  const tags = ["LLMs", "Multi-Agente", "Python", "Cloud", "RPA"];
+  return (
+    <section id="fundador" className="border-t border-white/5 py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-[auto_1fr]">
+        {/* avatar: substitua por foto real em /public/rogerio.png */}
+        <div
+          className="mx-auto grid h-40 w-40 place-items-center rounded-full p-[3px]"
+          style={{
+            background: "linear-gradient(135deg,#ff3b6b,#ffb03b,#a83bff)",
+          }}
+        >
+          <div className="grid h-full w-full place-items-center rounded-full bg-surface">
+            <span className="font-display text-4xl font-bold spectrum-text">
+              RL
+            </span>
+          </div>
+        </div>
+        <div>
+          <p className="font-mono text-[12px] tracking-[0.25em] text-muted">
+            QUEM ESTÁ POR TRÁS
+          </p>
+          <h2
+            className="kinetic mt-4"
+            style={{ fontSize: "clamp(1.8rem, 4.5vw, 3rem)" }}
+          >
+            Rogério Lacerda
+          </h2>
+          <p className="mt-1 font-mono text-sm tracking-[0.1em] text-muted">
+            CEO &amp; FUNDADOR · CIENTISTA DA COMPUTAÇÃO
+          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            Você fala direto com quem constrói. Sem SDR, sem intermediários.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-white/70"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactSection() {
+  return (
+    <section id="contato" className="border-t border-white/5 py-28">
+      <div className="mx-auto max-w-7xl px-6">
+        <p className="font-mono text-[12px] tracking-[0.25em] text-muted">
+          VAMOS CONVERSAR
+        </p>
+        <h2
+          className="kinetic mt-6 max-w-4xl"
+          style={{ fontSize: "clamp(1.9rem, 5vw, 3.6rem)" }}
+        >
+          Tem um processo repetitivo que{" "}
+          <span className="spectrum-text">dá pra automatizar?</span>
+        </h2>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          Mensagem no WhatsApp, o Rogério responde pessoalmente. Sem
+          compromisso, NDA se precisar.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-text px-7 py-3 font-mono text-[13px] font-semibold tracking-[0.1em] text-base transition hover:opacity-90"
+          >
+            MANDAR MENSAGEM →
+          </a>
+          <a
+            href="#servicos"
+            className="rgb-split font-mono text-[13px] tracking-[0.1em] text-muted transition hover:text-text"
+          >
+            VER OS SERVIÇOS
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-white/5">
+      <div className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <Prism />
+              <span className="font-display text-lg font-semibold lowercase">
+                chroma
+              </span>
+            </div>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+              Agentes de IA, automações e integrações sob medida.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-mono text-[11px] tracking-[0.2em] text-muted">
+              SERVIÇOS
+            </h4>
+            <ul className="mt-4 flex flex-col gap-2 text-sm text-muted">
+              {SERVICES.map((s) => (
+                <li key={s.id}>
+                  <a href="#servicos" className="transition hover:text-text">
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-mono text-[11px] tracking-[0.2em] text-muted">
+              CONTATO
+            </h4>
+            <ul className="mt-4 flex flex-col gap-2 text-sm text-muted">
+              <li>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-text"
+                >
+                  WhatsApp →
+                </a>
+              </li>
+              <li>
+                <a href="#fundador" className="transition hover:text-text">
+                  Rogério Lacerda
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr className="spectrum-rule mt-14" />
+        <div className="mt-6 flex flex-col gap-2 font-mono text-[11px] tracking-[0.15em] text-muted sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} CHROMA TECH</span>
+          <span>AGENTES DE IA · AUTOMAÇÃO · INTEGRAÇÕES</span>
+        </div>
+      </div>
+    </footer>
   );
 }
