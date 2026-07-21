@@ -61,28 +61,28 @@ const seek = t => page.evaluate(
   t,
 );
 
-// 3. Tira de filme: 30 frames, um a cada 250ms (0 a 7.25s da intro)
+// 3. Tira de filme: 30 frames, um a cada 100ms (0 a 2.9s da intro)
 for (let i = 0; i < 30; i++) {
-  await seek(i * 0.25);
+  await seek(i * 0.1);
   await page.screenshot({ path: `${OUT}/f${String(i).padStart(3, "0")}.png` });
 }
 
-// 3b. Pós-véu (t7600): sem ?vt, em tempo real — os timers do véu (6.6s/7.4s
+// 3b. Pós-véu: sem ?vt, em tempo real — os timers do véu (2.7s/3.5s
 //     do ready) correm no relógio de parede e revelam o site
 await page.evaluate(() => sessionStorage.clear());
 await page.goto("http://localhost:3999");
 await page
   .waitForSelector(".intro-overlay", { state: "detached", timeout: 60000 })
   .catch(() => {});
-await page.screenshot({ path: `${OUT}/t7600.png` });
+await page.screenshot({ path: `${OUT}/pos-veu.png` });
 
 await ctx.close();
 await browser.close();
 killServer();
 
 // 3a. Momentos-chave em alta = cópia do frame mais próximo da tira
-for (const t of [500, 1500, 2400, 2700, 2950, 3200, 3800, 4500, 5200, 6000, 6800]) {
-  const i = Math.min(29, Math.round(t / 250));
+for (const t of [300, 600, 800, 1000, 1400, 1800, 2200, 2600]) {
+  const i = Math.min(29, Math.round(t / 100));
   copyFileSync(`${OUT}/f${String(i).padStart(3, "0")}.png`, `${OUT}/t${String(t).padStart(4, "0")}.png`);
 }
 

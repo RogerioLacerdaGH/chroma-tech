@@ -9,9 +9,9 @@ import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
 /* Linha do tempo (segundos) — contada a partir do PRIMEIRO frame WebGL
    renderizado (start.current, setado pelo Intro via onReady). */
-const T_BEAM_IN = 2.3; // feixe começa a chegar
-const T_IMPACT = 2.9; // feixe atinge o diamante (flash)
-const T_SPEC_END = 5.2; // espectro totalmente aberto
+const T_BEAM_IN = 0.3; // feixe começa a chegar (0.5s até o impacto)
+const T_IMPACT = 0.8; // feixe atinge o diamante (flash)
+const T_SPEC_END = 1.8; // espectro totalmente aberto
 
 const TILT = 0.28; // inclinação do diamante em X
 const ROT_PERIOD = 7.5; // segundos por volta (2x mais rápido)
@@ -141,12 +141,11 @@ function Beam({ start }: { start: Start }) {
   useFrame(() => {
     const t = elapsed(start);
     const grow = ss(T_BEAM_IN, T_IMPACT, t);
-    const fade = ss(T_IMPACT + 0.4, T_IMPACT + 1.4, t); // some após o impacto
     if (g.current) g.current.scale.x = grow;
     const m = mesh.current?.material as THREE.MeshBasicMaterial | undefined;
-    // opacidade binária no crescimento (a revelação é o scale.x); só a
-    // saída usa fade — e com cor 3x o brilho segura até quase o fim
-    if (m) m.opacity = (grow > 0.001 ? 1 : 0) * (1 - fade);
+    // opacidade binária (a revelação é o scale.x); o feixe FICA após o
+    // impacto — a luz continua entrando enquanto o espectro sai
+    if (m) m.opacity = grow > 0.001 ? 1 : 0;
   });
   return (
     // âncora na borda ESQUERDA da tela, na ALTURA DO GIRDLE: com scale.x
@@ -283,7 +282,9 @@ function Spectrum({ start }: { start: Start }) {
         fragmentShader: specFrag,
         transparent: true,
         depthWrite: false,
-        depthTest: false,
+        // depthTest LIGADO: o diamante (opaco, desenha antes) escreve depth e
+        // OCLUI o plano do espectro (z=-2.6) — a pedra fica NA FRENTE do leque
+        depthTest: true,
         blending: THREE.AdditiveBlending,
       }),
     [],

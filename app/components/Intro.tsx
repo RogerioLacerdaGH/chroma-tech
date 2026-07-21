@@ -62,8 +62,8 @@ export function Intro() {
   // timers do véu contam a partir do ready (não do mount)
   useEffect(() => {
     if (!ready || vtMode()) return;
-    const t1 = setTimeout(() => setLeaving(true), 6600);
-    const t2 = setTimeout(() => setDone(true), 7400);
+    const t1 = setTimeout(() => setLeaving(true), 2700);
+    const t2 = setTimeout(() => setDone(true), 3500);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -104,6 +104,11 @@ export function Intro() {
 
       {/* flash no impacto — a animação só arma quando a cena está pronta */}
       <div className={`intro-flash ${ready ? "go" : ""}`} />
+
+      {/* rodapé gigante: entra depois de luz -> refração */}
+      <div className={`intro-footer ${ready ? "go" : ""}`} aria-hidden>
+        CHROMA TECH
+      </div>
 
       <button type="button" className="intro-skip" onClick={skip}>
         pular intro
