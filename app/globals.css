@@ -248,6 +248,29 @@ body {
 /* ==================================================================
    INTRO — prisma de vidro girando (WebGL/ogl) com o espectro da marca
    ================================================================== */
+/* Sequência da abertura, dirigida por html[data-intro] em duas fases:
+   "veil"   — do primeiro paint (script inline do layout, ANTES do paint,
+              evitando flash da página) até a intro começar a abrir:
+              tela preta + animações da página pausadas no estado inicial.
+   "reveal" — enquanto o overlay da intro esmaece (Intro.tsx troca o valor
+              no leaving): o preto de trás some e aparece o fundo do site,
+              mas as entradas continuam seguradas.
+   removido — no done (Intro.tsx): a cascata de entrada dispara com a
+              página inteira visível — o usuário VÊ o site montar. */
+html[data-intro] {
+  overflow: hidden;
+}
+html[data-intro] :is(header, main, footer) * {
+  animation-play-state: paused !important;
+}
+html[data-intro="veil"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998; /* logo abaixo do .intro-overlay (9999) */
+  background: #000;
+}
+
 .intro-overlay {
   position: fixed;
   inset: 0;
@@ -324,18 +347,17 @@ body {
   font-weight: 700;
   font-size: clamp(48px, 11vw, 180px);
   line-height: 0.82;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  /* mesmo gradiente do triângulo do logo (Prism) */
-  background: linear-gradient(135deg, #ff3b6b 0%, #3bffa8 50%, #a83bff 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  /* branco quente do site; o espectro fica só no span "chroma" (acento) */
+  color: var(--text);
   pointer-events: none;
   opacity: 0;
 }
+/* mesmo surgimento do prisma (.intro-canvas-wrap.is-ready): fade 0.7s ease,
+   sem delay — os dois acendem juntos no primeiro frame do WebGL */
 .intro-footer.go {
-  animation: intro-footer 0.3s ease-out forwards;
+  animation: intro-footer 0.7s ease forwards;
 }
 @keyframes intro-footer {
   from {

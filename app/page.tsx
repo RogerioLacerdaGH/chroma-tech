@@ -1,4 +1,4 @@
-import { ScatterCarousel } from "./components/ScatterCarousel";
+import { CircularGallery } from "./components/CircularGallery";
 import { ProcessFlow } from "./components/ProcessFlow";
 import { IntroGate } from "./components/IntroGate";
 import { SiteFieldGate } from "./components/SiteFieldGate";
@@ -26,14 +26,61 @@ export default function Home() {
 /* ------------------------------------------------------------------ */
 
 function Prism() {
+  // uma aresta por gradiente: a cor circula rosa -> verde -> roxo -> rosa
+  // sem re-passar pelo verde na base (um linearGradient único não faz isso)
   return (
     <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden>
-      <path d="M12 3 L21 19 H3 Z" stroke="url(#pg)" strokeWidth="1.4" />
+      <path
+        d="M3 19 L12 3"
+        stroke="url(#pg-l)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 3 L21 19"
+        stroke="url(#pg-r)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M21 19 L3 19"
+        stroke="url(#pg-b)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
       <defs>
-        <linearGradient id="pg" x1="0" y1="0" x2="24" y2="24">
+        <linearGradient
+          id="pg-l"
+          x1="3"
+          y1="19"
+          x2="12"
+          y2="3"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0" stopColor="#ff3b6b" />
-          <stop offset="0.5" stopColor="#3bffa8" />
+          <stop offset="1" stopColor="#3bffa8" />
+        </linearGradient>
+        <linearGradient
+          id="pg-r"
+          x1="12"
+          y1="3"
+          x2="21"
+          y2="19"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0" stopColor="#3bffa8" />
           <stop offset="1" stopColor="#a83bff" />
+        </linearGradient>
+        <linearGradient
+          id="pg-b"
+          x1="21"
+          y1="19"
+          x2="3"
+          y2="19"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0" stopColor="#a83bff" />
+          <stop offset="1" stopColor="#ff3b6b" />
         </linearGradient>
       </defs>
     </svg>
@@ -226,7 +273,7 @@ function ServicesSection() {
         desc="Quatro frentes, do site ao sistema por trás dele."
       />
       <div className="px-6">
-        <ScatterCarousel />
+        <CircularGallery />
       </div>
     </section>
   );

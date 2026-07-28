@@ -39,6 +39,16 @@ export function Intro() {
   const [play] = useState(!skipIntro); // só monta o WebGL se for tocar
   const [ready, setReady] = useState(false); // primeiro frame WebGL na tela
 
+  // conduz as fases de html[data-intro] (ver globals.css): no leaving o
+  // véu preto de trás vira "reveal" (fundo do site aparece, entradas ainda
+  // seguradas); no done o atributo cai e a cascata dispara à vista
+  useEffect(() => {
+    const d = document.documentElement;
+    if (done) d.removeAttribute("data-intro");
+    else if (leaving && d.hasAttribute("data-intro"))
+      d.setAttribute("data-intro", "reveal");
+  }, [leaving, done]);
+
   // marca a sessão e trava o scroll enquanto a intro toca
   useEffect(() => {
     if (!play) return;
@@ -102,9 +112,11 @@ export function Intro() {
       {/* flash no impacto — a animação só arma quando a cena está pronta */}
       <div className={`intro-flash ${ready ? "go" : ""}`} />
 
-      {/* rodapé gigante: entra depois de luz -> refração */}
+      {/* rodapé gigante: entra depois de luz -> refração.
+          "chroma" leva o espectro (chroma = cor, faz sentido literal) e
+          "tech" fica no branco do site — cor é acento, o prisma é quem brilha. */}
       <div className={`intro-footer ${ready ? "go" : ""}`} aria-hidden>
-        CHROMA TECH
+        <span className="spectrum-text">chroma</span> tech
       </div>
 
       <button type="button" className="intro-skip" onClick={skip}>

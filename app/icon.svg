@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- mesmo triângulo do logo (Prism em page.tsx): uma aresta por gradiente,
+       a cor circula rosa -> verde -> roxo -> rosa; traço mais grosso que o
+       do header pra ler bem no tamanho de favicon -->
+  <path d="M3 19 L12 3" stroke="url(#pg-l)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M12 3 L21 19" stroke="url(#pg-r)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M21 19 L3 19" stroke="url(#pg-b)" stroke-width="2.2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="pg-l" x1="3" y1="19" x2="12" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3b6b"/>
+      <stop offset="1" stop-color="#3bffa8"/>
+    </linearGradient>
+    <linearGradient id="pg-r" x1="12" y1="3" x2="21" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3bffa8"/>
+      <stop offset="1" stop-color="#a83bff"/>
+    </linearGradient>
+    <linearGradient id="pg-b" x1="21" y1="19" x2="3" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a83bff"/>
+      <stop offset="1" stop-color="#ff3b6b"/>
+    </linearGradient>
+  </defs>
+</svg>
