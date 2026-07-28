@@ -4,7 +4,7 @@
 export type Service = {
   id: string;
   index: string;
-  icon: string;
+  icon: string; // id em Icons.tsx
   title: string;
   desc: string;
   tags: string[];
@@ -14,6 +14,7 @@ export type Service = {
 export type Step = {
   id: string;
   index: string;
+  icon: string; // id em Icons.tsx
   title: string;
   desc: string;
   color: string;
@@ -21,58 +22,40 @@ export type Step = {
 
 export const SERVICES: Service[] = [
   {
-    id: "agentes",
+    id: "landing-page",
     index: "01",
-    icon: "🤖",
-    title: "Agentes de IA Autônomos",
-    desc: "Tarefas de ponta a ponta, com decisão própria.",
-    tags: ["LLM", "Multi-Agente", "RAG", "Memória"],
+    icon: "browser",
+    title: "Landing Page",
+    desc: "Página que vende, no ar em dias.",
+    tags: ["Design", "Conversão"],
+    color: "#ff3b6b",
+  },
+  {
+    id: "sistemas",
+    index: "02",
+    icon: "agent",
+    title: "Sistemas Sob Medida",
+    desc: "Do zero ou integrado ao que você já usa.",
+    tags: ["Agentes de IA", "Automação"],
     color: "#a83bff",
   },
   {
-    id: "whatsapp-vendas",
-    index: "02",
-    icon: "💬",
-    title: "Vendas no WhatsApp",
-    desc: "Atendem, negociam e fecham. Você treina.",
-    tags: ["WhatsApp API", "Vendas", "NLP", "Treinável"],
-    color: "#3bffa8",
-  },
-  {
-    id: "atendimento",
+    id: "whatsapp-bot",
     index: "03",
-    icon: "🎧",
-    title: "Atendimento Conversacional",
-    desc: "Chatbots e voicebots ligados a CRM, ERP e legados.",
-    tags: ["Chatbot", "Voz", "Omnichannel"],
-    color: "#3b9eff",
+    icon: "chat",
+    title: "Bot de WhatsApp",
+    desc: "Atende, agenda e responde — sozinho, 24/7.",
+    tags: ["Atendimento", "Agendamento"],
+    color: "#3bffa8",
   },
   {
     id: "analytics",
     index: "04",
-    icon: "📊",
+    icon: "chart",
     title: "Analytics Preditivo",
     desc: "Antecipa demanda, detecta anomalias, gera relatórios.",
-    tags: ["ML", "Séries Temporais", "Anomalia", "Dashboard"],
+    tags: ["ML", "Dashboard"],
     color: "#ffb03b",
-  },
-  {
-    id: "agenda",
-    index: "05",
-    icon: "🗓️",
-    title: "Assistente de Agenda",
-    desc: "Marca, lembra e confirma. Calendar e Outlook.",
-    tags: ["Agenda", "Google Calendar", "Lembretes"],
-    color: "#ff3b6b",
-  },
-  {
-    id: "seguranca",
-    index: "06",
-    icon: "🛡️",
-    title: "Segurança & Compliance",
-    desc: "Detecção de fraude, LGPD e proteção de dados.",
-    tags: ["LGPD", "Fraude", "Auditoria"],
-    color: "#6b7bff",
   },
 ];
 
@@ -80,6 +63,7 @@ export const STEPS: Step[] = [
   {
     id: "diagnostico",
     index: "01",
+    icon: "search",
     title: "Diagnóstico",
     desc: "Onde automatizar primeiro.",
     color: "#3b9eff",
@@ -87,6 +71,7 @@ export const STEPS: Step[] = [
   {
     id: "design",
     index: "02",
+    icon: "layers",
     title: "Design",
     desc: "A solução, dentro do seu stack.",
     color: "#a83bff",
@@ -94,6 +79,7 @@ export const STEPS: Step[] = [
   {
     id: "implantacao",
     index: "03",
+    icon: "rocket",
     title: "Implantação",
     desc: "No ar, com testes e monitoramento.",
     color: "#ffb03b",
@@ -101,6 +87,7 @@ export const STEPS: Step[] = [
   {
     id: "evolucao",
     index: "04",
+    icon: "loop",
     title: "Evolução",
     desc: "Medimos e ajustamos com o uso.",
     color: "#3bffa8",

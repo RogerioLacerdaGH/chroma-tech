@@ -1,5 +1,6 @@
 import { ScatterCarousel } from "./components/ScatterCarousel";
-import { FanCarousel } from "./components/FanCarousel";
+import { ProcessFlow } from "./components/ProcessFlow";
+import { Evolution } from "./components/Evolution";
 import { Intro } from "./components/Intro";
 import { SERVICES, WHATSAPP_URL } from "./components/content";
 
@@ -74,68 +75,77 @@ function Header() {
 
 function Hero() {
   const stats = [
-    ["< 2 sem", "Ao primeiro agente no ar"],
+    ["< 2 sem", "Primeiro agente no ar"],
     ["0", "Intermediários"],
-    ["24/7", "Rodando sem intervenção"],
+    ["24/7", "Sem intervenção manual"],
   ];
   return (
     <section
       id="top"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24"
     >
-      <div className="mx-auto w-full max-w-7xl">
-        <p className="rise font-mono text-[12px] tracking-[0.3em] text-muted">
-          CHROMA TECH · AGENTES DE IA & AUTOMAÇÃO
-        </p>
-        <h1
-          className="kinetic mt-6"
-          style={{ fontSize: "clamp(2.4rem, 8vw, 7rem)" }}
-        >
-          <span className="rise block" style={{ animationDelay: "0.05s" }}>
-            Agentes de IA e automações
-          </span>
-          <span
-            className="rise block spectrum-text"
-            style={{ animationDelay: "0.15s" }}
-          >
-            que trabalham por você.
-          </span>
-        </h1>
-        <div className="mt-10 flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p
-            className="rise max-w-md text-lg leading-relaxed text-muted"
-            style={{ animationDelay: "0.25s" }}
-          >
-            Agentes, chatbots e integrações sob medida. Engenharia de verdade,
-            contato direto com o fundador.
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 xl:grid-cols-[1fr_auto]">
+        <div>
+          <p className="rise font-mono text-[12px] tracking-[0.3em] text-muted">
+            CHROMA TECH · AGENTES DE IA & AUTOMAÇÃO
           </p>
-          <a
-            href="#servicos"
-            className="rise group inline-flex items-center gap-3 self-start font-mono text-[13px] tracking-[0.15em]"
-            style={{ animationDelay: "0.35s" }}
+          <h1
+            className="kinetic mt-6"
+            style={{ fontSize: "clamp(2.4rem, 8vw, 7rem)" }}
           >
-            <span className="rgb-split">VER OS SERVIÇOS</span>
-            <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition group-hover:translate-y-1 group-hover:border-white/50">
-              ↓
+            <span className="rise block" style={{ animationDelay: "0.05s" }}>
+              Agentes de IA e automações
             </span>
-          </a>
+            <span
+              className="rise block spectrum-text"
+              style={{ animationDelay: "0.15s" }}
+            >
+              que trabalham por você.
+            </span>
+          </h1>
+          <div className="mt-10 flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <p
+              className="rise max-w-md text-lg leading-relaxed text-muted"
+              style={{ animationDelay: "0.25s" }}
+            >
+              Agentes, chatbots e integrações sob medida, direto com quem
+              constrói.
+            </p>
+            <a
+              href="#servicos"
+              className="rise group inline-flex items-center gap-3 self-start font-mono text-[13px] tracking-[0.15em]"
+              style={{ animationDelay: "0.35s" }}
+            >
+              <span className="rgb-split">VER OS SERVIÇOS</span>
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition group-hover:translate-y-1 group-hover:border-white/50">
+                ↓
+              </span>
+            </a>
+          </div>
+
+          {/* diferenciais honestos (não são métricas de resultado inventadas) */}
+          <div
+            className="rise mt-14 grid max-w-3xl grid-cols-1 gap-8 border-t border-white/8 pt-8 sm:grid-cols-3"
+            style={{ animationDelay: "0.45s" }}
+          >
+            {stats.map(([big, label]) => (
+              <div key={big}>
+                <div className="font-display spectrum-text text-4xl font-bold sm:text-5xl">
+                  {big}
+                </div>
+                <div className="mt-1 text-sm leading-snug text-muted">
+                  {label}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* diferenciais honestos (não são métricas de resultado inventadas) */}
-        <div
-          className="rise mt-14 grid max-w-3xl grid-cols-1 gap-8 border-t border-white/8 pt-8 sm:grid-cols-3"
-          style={{ animationDelay: "0.45s" }}
-        >
-          {stats.map(([big, label]) => (
-            <div key={big}>
-              <div className="font-display spectrum-text text-3xl font-bold">
-                {big}
-              </div>
-              <div className="mt-1 text-sm leading-snug text-muted">
-                {label}
-              </div>
-            </div>
-          ))}
+        {/* macaco -> robô: a mesma história de luz da Intro, aplicada à
+            evolução até o agente autônomo — só em telas largas o bastante
+            pra não competir com o headline */}
+        <div className="hidden justify-self-center xl:flex">
+          <Evolution />
         </div>
       </div>
     </section>
@@ -219,7 +229,7 @@ function ServicesSection() {
             O que a Chroma <span className="spectrum-text">constrói.</span>
           </>
         }
-        desc="Seis frentes de automação com IA."
+        desc="Quatro frentes, do site ao sistema por trás dele."
       />
       <div className="px-6">
         <ScatterCarousel />
@@ -241,9 +251,7 @@ function ProcessSection() {
         }
         desc="Da ideia ao ar, em quatro etapas."
       />
-      <div className="px-6">
-        <FanCarousel />
-      </div>
+      <ProcessFlow />
     </section>
   );
 }
@@ -280,7 +288,7 @@ function FounderSection() {
             CEO &amp; FUNDADOR · CIENTISTA DA COMPUTAÇÃO
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Você fala direto com quem constrói. Sem SDR, sem intermediários.
+            Você fala direto com quem constrói — sem SDR, sem intermediários.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {tags.map((t) => (

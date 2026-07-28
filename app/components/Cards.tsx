@@ -1,4 +1,5 @@
-import type { Service, Step } from "./content";
+import type { Service } from "./content";
+import { Icon } from "./Icons";
 
 /**
  * Casca de vidro comum aos cards: grafite profundo tingido pela cor da vez,
@@ -74,13 +75,13 @@ export function ServiceCard({
     <CardShell color={color} delay={delay}>
       <div className="flex items-start justify-between">
         <div
-          className="grid h-12 w-12 place-items-center rounded-[8px] text-2xl"
+          className="grid h-12 w-12 place-items-center rounded-[8px]"
           style={{
             background: rgba(color, 0.16),
             boxShadow: `0 0 20px ${rgba(color, 0.25)}`,
           }}
         >
-          {icon}
+          <Icon id={icon} color={color} className="h-6 w-6" />
         </div>
         <span className="font-mono text-[11px] tracking-[0.1em] text-white/35">
           // {index}
@@ -96,26 +97,7 @@ export function ServiceCard({
   );
 }
 
-export function StepCard({ step, delay = "0s" }: { step: Step; delay?: string }) {
-  const { index, title, desc, color } = step;
-  return (
-    <CardShell color={color} delay={delay}>
-      <div
-        className="kinetic leading-none"
-        style={{ fontSize: "clamp(3rem, 7vw, 5rem)", color: rgba(color, 0.85) }}
-      >
-        {index}
-      </div>
-      <div className="mt-5 h-px w-8" style={{ background: rgba(color, 0.6) }} />
-      <h3 className="font-display mt-5 text-[1.3rem] font-semibold tracking-[0.02em] text-white uppercase">
-        {title}
-      </h3>
-      <p className="mt-3 text-[0.92rem] leading-relaxed text-white/70">{desc}</p>
-    </CardShell>
-  );
-}
-
-function rgba(color: string, alpha: number) {
+export function rgba(color: string, alpha: number) {
   const r = parseInt(color.slice(1, 3), 16);
   const g = parseInt(color.slice(3, 5), 16);
   const b = parseInt(color.slice(5, 7), 16);
