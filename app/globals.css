@@ -246,7 +246,7 @@ body {
 
 
 /* ==================================================================
-   INTRO — diamante 3D girando + separação do espectro
+   INTRO — prisma de vidro girando (WebGL/ogl) com o espectro da marca
    ================================================================== */
 .intro-overlay {
   position: fixed;
@@ -284,8 +284,8 @@ body {
   display: block;
 }
 
-/* flash de luz no impacto do feixe — só arma quando a cena está pronta (.go),
-   então o delay de 0.8s conta a partir do MESMO relógio do WebGL */
+/* flash de luz quando o prisma acende — só arma quando a cena está pronta
+   (.go); delay curto pois o Prism já entra girando, sem "impacto" a esperar */
 .intro-flash {
   position: absolute;
   inset: 0;
@@ -298,7 +298,7 @@ body {
   opacity: 0;
 }
 .intro-flash.go {
-  animation: intro-flash 1s ease-out 0.8s forwards;
+  animation: intro-flash 1s ease-out 0.15s forwards;
 }
 @keyframes intro-flash {
   0% {
@@ -379,150 +379,6 @@ body {
   }
 }
 
-/* ==================================================================
-   HERO — coluna "evolução": macaco embaixo, robô em cima, a luz do
-   espectro sobe acendendo cada estágio; no robô ela fica (é o destino).
-   ================================================================== */
-.evo-row {
-  position: relative;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 35px;
-  padding: 11px 0;
-}
-.evo-track {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  transform: translateX(-50%);
-  opacity: 0.4;
-  background: linear-gradient(
-    0deg,
-    var(--spec-1),
-    var(--spec-2),
-    var(--spec-3),
-    var(--spec-4),
-    var(--spec-5)
-  );
-}
-/* faísca que sobe pelo trilho — sincronizada com o pulso de cada estágio:
-   ambos usam os mesmos marcos de tempo (5/22.5/40/57.5/75% == --delay + 5%
-   de cada figura em evo-pulse), então a bola chega no estágio exatamente
-   quando ele acende. */
-.evo-comet {
-  position: absolute;
-  left: 50%;
-  bottom: 0%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  transform: translate(-50%, 50%);
-  background: radial-gradient(
-    circle,
-    #fff 0%,
-    rgba(255, 255, 255, 0.75) 35%,
-    transparent 72%
-  );
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
-  animation: evo-comet 6s linear infinite;
-}
-@keyframes evo-comet {
-  0% {
-    bottom: 0%;
-    opacity: 1;
-  }
-  5% {
-    bottom: 10%;
-  }
-  22.5% {
-    bottom: 30%;
-  }
-  40% {
-    bottom: 50%;
-  }
-  57.5% {
-    bottom: 70%;
-  }
-  75% {
-    bottom: 90%;
-    opacity: 1;
-  }
-  83%,
-  100% {
-    bottom: 90%;
-    opacity: 0;
-  }
-}
-.evo-figure {
-  position: relative;
-  z-index: 1;
-  width: 63px;
-  height: 85px;
-}
-.evo-base,
-.evo-glow {
-  position: absolute;
-  inset: 0;
-  transform-origin: center;
-}
-.evo-base svg,
-.evo-glow svg {
-  width: 100%;
-  height: 100%;
-}
-.evo-base {
-  color: rgba(255, 255, 255, 0.22);
-}
-.evo-glow {
-  opacity: 0;
-  filter: drop-shadow(0 0 11px currentColor);
-  animation: evo-pulse 6s ease-in-out var(--delay, 0s) infinite;
-}
-.evo-glow-final {
-  animation-name: evo-pulse-final;
-}
-@keyframes evo-pulse {
-  0%,
-  88%,
-  100% {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  5% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  16% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-@keyframes evo-pulse-final {
-  0% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  5% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  16% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  88% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .rise,
@@ -531,17 +387,6 @@ body {
   .drift-y,
   .sheen {
     animation: none !important;
-  }
-  .evo-glow {
-    animation: none !important;
-    opacity: 0.8;
-  }
-  .evo-comet {
-    animation: none !important;
-    opacity: 0;
-  }
-  .evo-glow-final {
-    opacity: 1;
   }
   html {
     scroll-behavior: auto;

@@ -1,13 +1,14 @@
 import { ScatterCarousel } from "./components/ScatterCarousel";
 import { ProcessFlow } from "./components/ProcessFlow";
-import { Evolution } from "./components/Evolution";
-import { Intro } from "./components/Intro";
+import { IntroGate } from "./components/IntroGate";
+import { SiteFieldGate } from "./components/SiteFieldGate";
 import { SERVICES, WHATSAPP_URL } from "./components/content";
 
 export default function Home() {
   return (
     <>
-      <Intro />
+      <SiteFieldGate />
+      <IntroGate />
       <Header />
       <main>
         <Hero />
@@ -84,7 +85,7 @@ function Hero() {
       id="top"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 xl:grid-cols-[1fr_auto]">
+      <div className="mx-auto w-full max-w-7xl">
         <div>
           <p className="rise font-mono text-[12px] tracking-[0.3em] text-muted">
             CHROMA TECH · AGENTES DE IA & AUTOMAÇÃO
@@ -139,13 +140,6 @@ function Hero() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* macaco -> robô: a mesma história de luz da Intro, aplicada à
-            evolução até o agente autônomo — só em telas largas o bastante
-            pra não competir com o headline */}
-        <div className="hidden justify-self-center xl:flex">
-          <Evolution />
         </div>
       </div>
     </section>

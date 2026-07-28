@@ -84,7 +84,7 @@ export function ServiceCard({
           <Icon id={icon} color={color} className="h-6 w-6" />
         </div>
         <span className="font-mono text-[11px] tracking-[0.1em] text-white/35">
-          // {index}
+          {`// ${index}`}
         </span>
       </div>
       <h3 className="font-display mt-6 text-[1.35rem] leading-tight font-semibold text-white">

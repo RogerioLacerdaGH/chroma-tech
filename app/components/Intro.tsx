@@ -1,16 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 /**
- * Intro de abertura: tela preta, um diamante 3D (vidro escuro, arestas brancas)
- * girando devagar; a luz chega da esquerda, bate no prisma e o espectro se abre
- * em leque aquarelado pelo lado direito; depois o véu abre e revela o site.
+ * Intro de abertura: tela preta, um prisma de vidro girando devagar com o
+ * espectro da marca já embutido no shader; depois o véu abre e revela o site.
  *
- * SINCRONIA: o relógio da intro (startRef) só começa a contar no PRIMEIRO frame
- * renderizado do WebGL (onReady). O flash CSS e os timers do véu também são
- * disparados a partir desse instante — assim o carregamento do chunk three.js
+ * SINCRONIA: o flash CSS e os timers do véu só disparam a partir do PRIMEIRO
+ * frame renderizado do WebGL (onReady) — assim o carregamento do chunk ogl
  * nunca desalinha o que se vê.
  */
 const IntroScene = dynamic(
@@ -24,38 +22,37 @@ const vtMode = () =>
   typeof window !== "undefined" &&
   new URLSearchParams(window.location.search).has("vt");
 
-export function Intro() {
-  const [done, setDone] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-  const [play, setPlay] = useState(false); // só monta o WebGL se for tocar
-  const [ready, setReady] = useState(false); // primeiro frame WebGL na tela
-  const startRef = useRef(0);
+// só roda no cliente (a IntroGate carrega este componente com ssr: false),
+// então já dá pra ler sessão/reduced-motion direto, sem precisar de effect
+const shouldSkipIntro = () => {
+  const seen = sessionStorage.getItem("chroma-intro") === "1";
+  const reduce = window.matchMedia?.(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  return seen || reduce;
+};
 
-  // decide se a intro toca (sessão + reduced-motion)
+export function Intro() {
+  const [skipIntro] = useState(shouldSkipIntro);
+  const [done, setDone] = useState(skipIntro);
+  const [leaving, setLeaving] = useState(false);
+  const [play] = useState(!skipIntro); // só monta o WebGL se for tocar
+  const [ready, setReady] = useState(false); // primeiro frame WebGL na tela
+
+  // marca a sessão e trava o scroll enquanto a intro toca
   useEffect(() => {
-    const seen =
-      typeof sessionStorage !== "undefined" &&
-      sessionStorage.getItem("chroma-intro") === "1";
-    const reduce = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (seen || reduce) {
-      setDone(true);
-      return;
-    }
+    if (!play) return;
     try {
       sessionStorage.setItem("chroma-intro", "1");
     } catch {}
-    setPlay(true);
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [play]);
 
-  // primeiro frame WebGL: âncora do relógio + dispara flash e timers
+  // primeiro frame WebGL: dispara flash e timers do véu
   const handleReady = useCallback(() => {
-    if (startRef.current === 0) startRef.current = performance.now();
     setReady(true);
   }, []);
 
@@ -99,7 +96,7 @@ export function Intro() {
       role="presentation"
     >
       <div className={`intro-canvas-wrap ${ready ? "is-ready" : ""}`}>
-        {play && <IntroScene start={startRef} onReady={handleReady} />}
+        {play && <IntroScene onReady={handleReady} />}
       </div>
 
       {/* flash no impacto — a animação só arma quando a cena está pronta */}
