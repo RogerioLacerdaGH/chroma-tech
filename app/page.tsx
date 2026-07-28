@@ -94,7 +94,7 @@ function Header() {
         <a href="#top" className="flex items-center gap-2.5">
           <Prism />
           <span className="font-display text-lg font-semibold tracking-tight lowercase">
-            chroma
+            <span className="spectrum-text">chroma</span> tech
           </span>
         </a>
         <nav className="hidden items-center gap-8 font-mono text-[12px] tracking-[0.15em] text-muted md:flex">
