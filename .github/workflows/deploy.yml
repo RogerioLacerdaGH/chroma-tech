@@ -31,6 +31,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # o site vive em https://<usuario>.github.io/<repo>/ — sai do nome
+          # do repositório para não quebrar se ele for renomeado
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
