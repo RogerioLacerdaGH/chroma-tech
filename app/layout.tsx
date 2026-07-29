@@ -23,7 +23,7 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Chroma Tech — Agentes de IA e automação sob medida",
   description:
-    "Agentes de IA, chatbots, automações e integrações sob medida — do backend à interface. Contato direto com o fundador.",
+    "Agentes de IA, chatbots, automações e sistemas sob medida — do backend à interface. Contato direto com o fundador.",
 };
 
 export default function RootLayout({

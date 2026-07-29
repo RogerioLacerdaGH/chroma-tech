@@ -14,7 +14,7 @@ const WHITE = new THREE.Color("#f5f5f0");
 
 // uma parada de espectro por seção real da página — a transição de cor
 // acompanha o scroll de verdade, não uma fração arbitrária da altura
-const CHAPTER_IDS = ["top", "servicos", "processo", "fundador", "contato"];
+const CHAPTER_IDS = ["top", "servicos", "processo", "contato"];
 
 const starVert = /* glsl */ `
   attribute float aSize;

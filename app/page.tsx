@@ -15,7 +15,6 @@ export default function Home() {
         <Marquee />
         <ServicesSection />
         <ProcessSection />
-        <FounderSection />
         <ContactSection />
       </main>
       <Footer />
@@ -104,9 +103,6 @@ function Header() {
           <a href="#processo" className="rgb-split transition hover:text-text">
             PROCESSO
           </a>
-          <a href="#fundador" className="rgb-split transition hover:text-text">
-            FUNDADOR
-          </a>
         </nav>
         <a
           href={WHATSAPP_URL}
@@ -142,7 +138,7 @@ function Hero() {
             style={{ fontSize: "clamp(2.4rem, 8vw, 7rem)" }}
           >
             <span className="rise block" style={{ animationDelay: "0.05s" }}>
-              Agentes de IA e automações
+              Agentes de IA, automações e sistemas
             </span>
             <span
               className="rise block spectrum-text"
@@ -156,7 +152,7 @@ function Hero() {
               className="rise max-w-md text-lg leading-relaxed text-muted"
               style={{ animationDelay: "0.25s" }}
             >
-              Agentes, chatbots e integrações sob medida, direto com quem
+              Agentes, chatbots e sistemas sob medida, direto com quem
               constrói.
             </p>
             <a
@@ -200,7 +196,7 @@ function Marquee() {
     "SOFTWARE",
     "GESTÃO",
     "AGENDAS",
-    "INTEGRAÇÕES",
+    "SISTEMAS",
     "CHATBOTS",
     "RPA",
   ];
@@ -297,56 +293,6 @@ function ProcessSection() {
   );
 }
 
-function FounderSection() {
-  const tags = ["LLMs", "Multi-Agente", "Python", "Cloud", "RPA"];
-  return (
-    <section id="fundador" className="border-t border-white/5 py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-[auto_1fr]">
-        {/* avatar: substitua por foto real em /public/rogerio.png */}
-        <div
-          className="mx-auto grid h-40 w-40 place-items-center rounded-full p-[3px]"
-          style={{
-            background: "linear-gradient(135deg,#ff3b6b,#ffb03b,#a83bff)",
-          }}
-        >
-          <div className="grid h-full w-full place-items-center rounded-full bg-surface">
-            <span className="font-display text-4xl font-bold spectrum-text">
-              RL
-            </span>
-          </div>
-        </div>
-        <div>
-          <p className="font-mono text-[12px] tracking-[0.25em] text-muted">
-            QUEM ESTÁ POR TRÁS
-          </p>
-          <h2
-            className="kinetic mt-4"
-            style={{ fontSize: "clamp(1.8rem, 4.5vw, 3rem)" }}
-          >
-            Rogério Lacerda
-          </h2>
-          <p className="mt-1 font-mono text-sm tracking-[0.1em] text-muted">
-            CEO &amp; FUNDADOR · CIENTISTA DA COMPUTAÇÃO
-          </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Você fala direto com quem constrói — sem SDR, sem intermediários.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-white/70"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ContactSection() {
   return (
     <section id="contato" className="border-t border-white/5 py-28">
@@ -399,7 +345,7 @@ function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Agentes de IA, automações e integrações sob medida.
+              Agentes de IA, automações e sistemas sob medida.
             </p>
           </div>
           <div>
@@ -431,18 +377,13 @@ function Footer() {
                   WhatsApp →
                 </a>
               </li>
-              <li>
-                <a href="#fundador" className="transition hover:text-text">
-                  Rogério Lacerda
-                </a>
-              </li>
             </ul>
           </div>
         </div>
         <hr className="spectrum-rule mt-14" />
         <div className="mt-6 flex flex-col gap-2 font-mono text-[11px] tracking-[0.15em] text-muted sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} CHROMA TECH</span>
-          <span>AGENTES DE IA · AUTOMAÇÃO · INTEGRAÇÕES</span>
+          <span>AGENTES DE IA · AUTOMAÇÃO · SISTEMAS</span>
         </div>
       </div>
     </footer>
