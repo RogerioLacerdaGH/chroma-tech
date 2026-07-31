@@ -351,8 +351,13 @@ function ContactSection() {
 function Footer() {
   return (
     <footer className="border-t border-white/5">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
+      {/* No celular o rodapé fica reduzido ao essencial: marca, contato e
+          copyright. A tagline repete o que o hero já disse e a lista de
+          serviços repete a seção logo acima — num scroll de telefone as duas
+          só empurram o contato para longe. Corte no md porque é onde as três
+          colunas empilham; acima disso o rodapé completo continua igual. */}
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-16">
+        <div className="grid gap-7 md:grid-cols-[2fr_1fr_1fr] md:gap-10">
           <div>
             <div className="flex items-center gap-2.5">
               <Prism />
@@ -360,11 +365,11 @@ function Footer() {
                 chroma
               </span>
             </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+            <p className="mt-4 hidden max-w-xs text-sm leading-relaxed text-muted md:block">
               Agentes de IA, automações e sistemas sob medida.
             </p>
           </div>
-          <div>
+          <div className="hidden md:block">
             <h4 className="font-mono text-[11px] tracking-[0.2em] text-muted">
               SERVIÇOS
             </h4>
@@ -408,8 +413,8 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <hr className="spectrum-rule mt-14" />
-        <div className="mt-6 flex flex-col gap-2 font-mono text-[11px] tracking-[0.15em] text-muted sm:flex-row sm:justify-between">
+        <hr className="spectrum-rule mt-8 md:mt-14" />
+        <div className="mt-5 flex flex-col gap-2 font-mono text-[11px] tracking-[0.15em] text-muted sm:mt-6 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} CHROMA TECH</span>
           <span>AGENTES DE IA · AUTOMAÇÃO · SISTEMAS</span>
         </div>
