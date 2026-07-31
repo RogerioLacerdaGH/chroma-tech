@@ -255,27 +255,35 @@ export function SiteField() {
   const reduceMotion =
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  /* Celular: menos poeira, menos pixels e sem antialias. O campo cobre a
+     tela inteira e desenha todo frame — no desktop passa despercebido, no
+     telefone é ele quem esquenta o aparelho e engasga a rolagem. A tela
+     também é pequena demais pra alguém contar estrelas. */
+  const isPhone = typeof window !== "undefined" && window.innerWidth < 640;
+  const hasPointer =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion || !hasPointer) return;
     const onMove = (e: PointerEvent) => {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
-  }, [reduceMotion]);
+  }, [reduceMotion, hasPointer]);
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden>
       <Canvas
-        gl={{ alpha: true, antialias: true }}
-        dpr={[1, 2]}
+        gl={{ alpha: true, antialias: !isPhone, powerPreference: "low-power" }}
+        dpr={isPhone ? [1, 1.5] : [1, 2]}
         camera={{ position: [0, 0, 8], fov: 55, near: 0.1, far: 200 }}
         frameloop={reduceMotion ? "never" : "always"}
       >
         <Haze breakpoints={breakpoints} />
-        <Stars count={550} breakpoints={breakpoints} />
+        <Stars count={isPhone ? 260 : 550} breakpoints={breakpoints} />
         {!reduceMotion && <Rig pointer={pointer} breakpoints={breakpoints} />}
       </Canvas>
     </div>

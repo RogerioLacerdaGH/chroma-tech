@@ -9,8 +9,8 @@ import { rgba } from "./Cards";
  */
 export function ProcessFlow() {
   return (
-    <div className="mx-auto max-w-5xl px-6">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-4 sm:gap-0">
+    <div className="mx-auto max-w-5xl px-5 sm:px-6">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 sm:gap-0">
         {STEPS.map((step, i) => {
           const prev = STEPS[i - 1];
           return (
@@ -29,21 +29,25 @@ export function ProcessFlow() {
                 />
               )}
               <div
-                className="relative z-[1] grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full"
+                className="relative z-[1] grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full sm:h-[72px] sm:w-[72px]"
                 style={{
                   background: `radial-gradient(circle at 30% 25%, ${rgba(step.color, 0.35)}, rgba(10,10,15,0.92) 70%)`,
                   boxShadow: `inset 0 0 0 1px rgba(255,255,255,0.1), 0 0 30px ${rgba(step.color, 0.22)}`,
                 }}
               >
-                <Icon id={step.icon} color={step.color} className="h-7 w-7" />
+                <Icon
+                  id={step.icon}
+                  color={step.color}
+                  className="h-6 w-6 sm:h-7 sm:w-7"
+                />
               </div>
-              <span className="mt-4 font-mono text-[11px] tracking-[0.2em] text-muted">
+              <span className="mt-3 font-mono text-[10px] tracking-[0.2em] text-muted sm:mt-4 sm:text-[11px]">
                 {step.index}
               </span>
-              <h3 className="font-display mt-1 text-lg font-semibold text-white">
+              <h3 className="font-display mt-1 text-[1rem] font-semibold text-white sm:text-lg">
                 {step.title}
               </h3>
-              <p className="mt-2 max-w-[170px] text-sm leading-snug text-muted">
+              <p className="mt-2 max-w-[170px] text-[13px] leading-snug text-muted sm:text-sm">
                 {step.desc}
               </p>
             </div>

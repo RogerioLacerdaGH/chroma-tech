@@ -89,10 +89,12 @@ function Prism() {
 function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-2.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+        <a href="#top" className="flex min-w-0 items-center gap-2 py-1 sm:gap-2.5">
           <Prism />
-          <span className="font-display text-lg font-semibold tracking-tight lowercase">
+          {/* no celular o nome encolhe para o botão de WhatsApp caber na
+              mesma linha sem empurrar o header para fora da tela */}
+          <span className="font-display truncate text-[1rem] font-semibold tracking-tight lowercase sm:text-lg">
             <span className="spectrum-text">chroma</span> tech.dev
           </span>
         </a>
@@ -108,7 +110,7 @@ function Header() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-[12px] tracking-[0.15em] transition hover:border-white/40"
+          className="shrink-0 rounded-full border border-white/15 px-3.5 py-2 font-mono text-[11px] tracking-[0.12em] whitespace-nowrap transition hover:border-white/40 sm:px-4 sm:text-[12px] sm:tracking-[0.15em]"
         >
           WHATSAPP →
         </a>
@@ -126,16 +128,20 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24"
+      /* svh (e não vh) porque no celular a barra do navegador entra e sai:
+         com 100vh o conteúdo fica sempre um pedaço abaixo da dobra.
+         overflow-x-clip, não overflow-hidden — este último cortava o fim
+         dos diferenciais quando o conteúdo passava da altura da tela. */
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip px-5 pt-24 pb-16 sm:px-6 sm:pb-20"
     >
       <div className="mx-auto w-full max-w-7xl">
         <div>
-          <p className="rise font-mono text-[12px] tracking-[0.3em] text-muted">
+          <p className="rise font-mono text-[11px] tracking-[0.25em] text-muted sm:text-[12px] sm:tracking-[0.3em]">
             CHROMA TECH · AGENTES DE IA & AUTOMAÇÃO
           </p>
           <h1
-            className="kinetic mt-6"
-            style={{ fontSize: "clamp(2.4rem, 8vw, 7rem)" }}
+            className="kinetic mt-5 sm:mt-6"
+            style={{ fontSize: "clamp(2.1rem, 7.4vw, 7rem)" }}
           >
             <span className="rise block" style={{ animationDelay: "0.05s" }}>
               Agentes de IA, automações e sistemas
@@ -147,9 +153,9 @@ function Hero() {
               que trabalham por você.
             </span>
           </h1>
-          <div className="mt-10 flex max-w-2xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mt-8 flex max-w-2xl flex-col gap-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
             <p
-              className="rise max-w-md text-lg leading-relaxed text-muted"
+              className="rise max-w-md text-[1rem] leading-relaxed text-muted sm:text-lg"
               style={{ animationDelay: "0.25s" }}
             >
               Agentes, chatbots e sistemas sob medida, direto com quem
@@ -157,7 +163,7 @@ function Hero() {
             </p>
             <a
               href="#servicos"
-              className="rise group inline-flex items-center gap-3 self-start font-mono text-[13px] tracking-[0.15em]"
+              className="rise group inline-flex items-center gap-3 self-start py-1 font-mono text-[13px] tracking-[0.15em]"
               style={{ animationDelay: "0.35s" }}
             >
               <span className="rgb-split">VER OS SERVIÇOS</span>
@@ -167,17 +173,19 @@ function Hero() {
             </a>
           </div>
 
-          {/* diferenciais honestos (não são métricas de resultado inventadas) */}
+          {/* diferenciais honestos (não são métricas de resultado inventadas).
+              Em 3 colunas já no celular: empilhados eles sozinhos passavam de
+              240px e empurravam metade da dobra para fora da tela. */}
           <div
-            className="rise mt-14 grid max-w-3xl grid-cols-1 gap-8 border-t border-white/8 pt-8 sm:grid-cols-3"
+            className="rise mt-10 grid max-w-3xl grid-cols-3 gap-4 border-t border-white/8 pt-7 sm:mt-14 sm:gap-8 sm:pt-8"
             style={{ animationDelay: "0.45s" }}
           >
             {stats.map(([big, label]) => (
               <div key={big}>
-                <div className="font-display spectrum-text text-4xl font-bold sm:text-5xl">
+                <div className="font-display spectrum-text text-[1.4rem] leading-none font-bold sm:text-4xl md:text-5xl">
                   {big}
                 </div>
-                <div className="mt-1 text-sm leading-snug text-muted">
+                <div className="mt-2 text-[11px] leading-snug text-muted sm:mt-1 sm:text-sm">
                   {label}
                 </div>
               </div>
@@ -201,13 +209,17 @@ function Marquee() {
     "RPA",
   ];
   return (
-    <div className="border-y border-white/5 py-6">
+    /* overflow-hidden é OBRIGATÓRIO: o trilho tem ~3400px de largura e, sem
+       ninguém recortando, o Chrome Android estica o viewport de layout até
+       caber tudo — o celular passa a renderizar a página no layout de
+       desktop e mostra só um pedaço dela. */
+    <div className="overflow-hidden border-y border-white/5 py-5 sm:py-6">
       <div className="marquee-track">
         {[0, 1].map((k) => (
           <div key={k} className="flex items-center">
             {words.map((w) => (
               <span key={w} className="flex items-center">
-                <span className="kinetic px-8 text-3xl text-white/80 sm:text-4xl">
+                <span className="kinetic px-6 text-2xl text-white/80 sm:px-8 sm:text-4xl">
                   {w}
                 </span>
                 <span className="text-xl" style={{ color: "#3bffa8" }}>
@@ -234,22 +246,22 @@ function SectionHead({
   desc: string;
 }) {
   return (
-    <div className="mx-auto mb-14 max-w-7xl px-6">
-      <div className="flex items-baseline gap-4">
+    <div className="mx-auto mb-10 max-w-7xl px-5 sm:px-6 md:mb-14">
+      <div className="flex items-baseline gap-3 sm:gap-4">
         <span className="font-mono text-sm text-muted">{index}</span>
         <hr className="spectrum-rule flex-1" />
-        <span className="font-mono text-[12px] tracking-[0.25em] text-muted">
+        <span className="font-mono text-[11px] tracking-[0.2em] text-muted sm:text-[12px] sm:tracking-[0.25em]">
           {kicker}
         </span>
       </div>
-      <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="mt-5 flex flex-col gap-3 sm:mt-6 md:flex-row md:items-end md:justify-between md:gap-4">
         <h2
           className="kinetic max-w-2xl"
-          style={{ fontSize: "clamp(2rem, 5vw, 3.6rem)" }}
+          style={{ fontSize: "clamp(1.8rem, 5vw, 3.6rem)" }}
         >
           {title}
         </h2>
-        <p className="max-w-sm text-muted">{desc}</p>
+        <p className="max-w-sm text-sm text-muted sm:text-[1rem]">{desc}</p>
       </div>
     </div>
   );
@@ -257,7 +269,7 @@ function SectionHead({
 
 function ServicesSection() {
   return (
-    <section id="servicos" className="py-28">
+    <section id="servicos" className="py-20 sm:py-28">
       <SectionHead
         index="01"
         kicker="SERVIÇOS"
@@ -268,16 +280,14 @@ function ServicesSection() {
         }
         desc="Quatro frentes, do site ao sistema por trás dele."
       />
-      <div className="px-6">
-        <CircularGallery />
-      </div>
+      <CircularGallery />
     </section>
   );
 }
 
 function ProcessSection() {
   return (
-    <section id="processo" className="py-28">
+    <section id="processo" className="py-20 sm:py-28">
       <SectionHead
         index="02"
         kicker="COMO FUNCIONA"
@@ -295,34 +305,36 @@ function ProcessSection() {
 
 function ContactSection() {
   return (
-    <section id="contato" className="border-t border-white/5 py-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <p className="font-mono text-[12px] tracking-[0.25em] text-muted">
+    <section id="contato" className="border-t border-white/5 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <p className="font-mono text-[11px] tracking-[0.2em] text-muted sm:text-[12px] sm:tracking-[0.25em]">
           VAMOS CONVERSAR
         </p>
         <h2
-          className="kinetic mt-6 max-w-4xl"
-          style={{ fontSize: "clamp(1.9rem, 5vw, 3.6rem)" }}
+          className="kinetic mt-5 max-w-4xl sm:mt-6"
+          style={{ fontSize: "clamp(1.75rem, 5vw, 3.6rem)" }}
         >
           Tem um processo repetitivo que{" "}
           <span className="spectrum-text">dá pra automatizar?</span>
         </h2>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        <p className="mt-5 max-w-xl leading-relaxed text-muted sm:mt-6 sm:text-lg">
           Mensagem no WhatsApp, o Rogério responde pessoalmente. Sem
           compromisso, NDA se precisar.
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+        {/* no celular o botão ocupa a linha inteira: é a ação principal da
+            página e vira um alvo de toque que não tem erro */}
+        <div className="mt-8 flex flex-col items-stretch gap-4 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-text px-7 py-3 font-mono text-[13px] font-semibold tracking-[0.1em] text-base transition hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-text px-7 py-3.5 font-mono text-[13px] font-semibold tracking-[0.1em] text-base transition hover:opacity-90 sm:py-3"
           >
             MANDAR MENSAGEM →
           </a>
           <a
             href="#servicos"
-            className="rgb-split font-mono text-[13px] tracking-[0.1em] text-muted transition hover:text-text"
+            className="rgb-split py-2 text-center font-mono text-[13px] tracking-[0.1em] text-muted transition hover:text-text sm:py-0"
           >
             VER OS SERVIÇOS
           </a>
@@ -335,7 +347,7 @@ function ContactSection() {
 function Footer() {
   return (
     <footer className="border-t border-white/5">
-      <div className="mx-auto max-w-7xl px-6 py-16">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
@@ -352,10 +364,13 @@ function Footer() {
             <h4 className="font-mono text-[11px] tracking-[0.2em] text-muted">
               SERVIÇOS
             </h4>
-            <ul className="mt-4 flex flex-col gap-2 text-sm text-muted">
+            <ul className="mt-3 flex flex-col text-sm text-muted">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <a href="#servicos" className="transition hover:text-text">
+                  <a
+                    href="#servicos"
+                    className="inline-block py-1.5 transition hover:text-text"
+                  >
                     {s.title}
                   </a>
                 </li>
@@ -366,13 +381,13 @@ function Footer() {
             <h4 className="font-mono text-[11px] tracking-[0.2em] text-muted">
               CONTATO
             </h4>
-            <ul className="mt-4 flex flex-col gap-2 text-sm text-muted">
+            <ul className="mt-3 flex flex-col text-sm text-muted">
               <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-text"
+                  className="inline-block py-1.5 transition hover:text-text"
                 >
                   WhatsApp →
                 </a>

@@ -42,13 +42,33 @@
 
 html {
   scroll-behavior: smooth;
+  /* clip (e não hidden) no elemento raiz: hidden aqui tornaria o html um
+     container rolável e, no Chrome Android, conteúdo que vaza da largura
+     ainda esticaria o viewport de layout — o celular passaria a renderizar
+     o layout de desktop. Cada elemento largo (marquee, anel 3D) também
+     recorta o próprio conteúdo; isto é só a rede de segurança. */
+  overflow-x: clip;
 }
 
 body {
   background: var(--base);
   color: var(--text);
   font-family: var(--font-body), system-ui, sans-serif;
-  /* névoa espectral fixa, quase imperceptível — a "luz atrás do vidro" */
+  overflow-x: clip;
+  /* toque não pinta o retângulo cinza padrão do Android */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* névoa espectral fixa, quase imperceptível — a "luz atrás do vidro".
+   Camada própria em vez de background-attachment: fixed, que no Safari iOS
+   é ignorado/recalculado a cada frame de scroll (jank). z-index -20 deixa
+   a névoa atrás do campo WebGL (-z-10) e à frente da cor de base. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
   background-image:
     radial-gradient(
       60rem 40rem at 15% -10%,
@@ -60,8 +80,6 @@ body {
       rgba(59, 158, 255, 0.06),
       transparent 55%
     );
-  background-attachment: fixed;
-  overflow-x: hidden;
 }
 
 ::selection {
@@ -110,16 +128,25 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* RGB split sutil em hover */
+/* RGB split sutil em hover.
+   Só em ponteiro de verdade: no toque o :hover fica GRUDADO depois do tap
+   (o dedo não "sai" do elemento) e o efeito nunca mais some. */
 .rgb-split {
   transition:
     text-shadow 0.35s ease,
     transform 0.35s ease;
 }
-.rgb-split:hover {
-  text-shadow:
-    -0.02em 0 rgba(255, 59, 107, 0.75),
-    0.02em 0 rgba(59, 158, 255, 0.75);
+@media (hover: hover) {
+  .rgb-split:hover {
+    text-shadow:
+      -0.02em 0 rgba(255, 59, 107, 0.75),
+      0.02em 0 rgba(59, 158, 255, 0.75);
+  }
+}
+
+/* âncoras (#servicos, #processo) não podem parar embaixo do header fixo */
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* ---------- animações ---------- */
@@ -232,16 +259,18 @@ body {
   will-change: transform, opacity;
 }
 
-/* carta do trilho: leve elevação ao passar o mouse */
+/* carta do trilho: leve elevação ao passar o mouse (ponteiro de verdade só) */
 .track-card {
   transition:
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
     filter 0.5s ease;
 }
-.track-card:hover {
-  transform: rotateY(-12deg) rotateX(1deg) translateY(-10px) scale(1.02) !important;
-  filter: brightness(1.08);
-  z-index: 5;
+@media (hover: hover) {
+  .track-card:hover {
+    transform: rotateY(-12deg) rotateX(1deg) translateY(-10px) scale(1.02) !important;
+    filter: brightness(1.08);
+    z-index: 5;
+  }
 }
 
 
@@ -345,10 +374,13 @@ html[data-intro="veil"]::before {
   text-align: center;
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
-  font-size: clamp(48px, 11vw, 180px);
+  /* mínimo baixo o bastante para "chroma tech" (nowrap) caber inteiro numa
+     tela de 320px sem vazar */
+  font-size: clamp(34px, 11vw, 180px);
   line-height: 0.82;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  padding-bottom: env(safe-area-inset-bottom);
   /* branco quente do site; o espectro fica só no span "chroma" (acento) */
   color: var(--text);
   pointer-events: none;
@@ -370,8 +402,8 @@ html[data-intro="veil"]::before {
 
 .intro-skip {
   position: absolute;
-  bottom: 28px;
-  right: 28px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  right: 12px;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.18em;
@@ -379,9 +411,19 @@ html[data-intro="veil"]::before {
   color: rgba(255, 255, 255, 0.45);
   background: none;
   border: 0;
+  /* área de toque de ~44px sem engordar o texto */
+  padding: 14px 16px;
   cursor: pointer;
   opacity: 0;
   animation: fadeIn 0.6s ease 0.5s forwards;
+}
+/* no celular o rodapé gigante toma a faixa de baixo inteira: o botão sobe
+   pro topo, onde não disputa espaço (nem o polegar) com o nome da marca */
+@media (max-width: 639px) {
+  .intro-skip {
+    top: calc(8px + env(safe-area-inset-top));
+    bottom: auto;
+  }
 }
 @keyframes fadeIn {
   to {
