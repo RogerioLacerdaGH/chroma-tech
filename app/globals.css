@@ -98,80 +98,6 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
 }
 
-/* ------------------------------------------------------------------
-   Chiado de TV no hero — o sinal chegando antes da imagem estabilizar.
-   Um único ladrilho de ruído deslocado em saltos discretos (steps): o
-   navegador rasteriza a textura uma vez e só recompõe um transform, então
-   sai de graça no celular. O recorte fica no wrapper, porque a section do
-   hero só corta no eixo x e a camada sangraria no header e no marquee.
-   ------------------------------------------------------------------ */
-.tv-static {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.tv-static::after {
-  content: "";
-  position: absolute;
-  /* folga para o deslocamento nunca revelar a borda do ladrilho */
-  inset: -25%;
-  opacity: 0.34;
-  /* Neve de TV, não grão de filme. numOctaves=1 mantém o ruído na frequência
-     mais alta possível (várias oitavas somam e viram nuvem borrada); a matriz
-     pinta tudo de branco preservando o alfa ruidoso; e o gamma no alfa afunda
-     a maior parte do campo, deixando só os pontos claros — é isso que faz
-     "neve" em vez de um véu cinza por cima do preto do site. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='tv' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='gamma' exponent='3.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23tv)'/%3E%3C/svg%3E");
-  animation: tv-static 0.65s steps(1, end) infinite;
-  will-change: transform;
-}
-/* posições sorteadas a olho: nenhuma repete a anterior e o ciclo não fecha
-   num padrão perceptível. A opacidade oscila junto — é o que dá o "chiado"
-   em vez de uma textura que só desliza. */
-@keyframes tv-static {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.34;
-  }
-  10% {
-    transform: translate3d(-6%, -4%, 0);
-    opacity: 0.40;
-  }
-  20% {
-    transform: translate3d(4%, 3%, 0);
-    opacity: 0.27;
-  }
-  30% {
-    transform: translate3d(-3%, 6%, 0);
-    opacity: 0.37;
-  }
-  40% {
-    transform: translate3d(7%, -2%, 0);
-    opacity: 0.30;
-  }
-  50% {
-    transform: translate3d(-5%, -6%, 0);
-    opacity: 0.43;
-  }
-  60% {
-    transform: translate3d(2%, 5%, 0);
-    opacity: 0.27;
-  }
-  70% {
-    transform: translate3d(-7%, 1%, 0);
-    opacity: 0.37;
-  }
-  80% {
-    transform: translate3d(5%, -5%, 0);
-    opacity: 0.30;
-  }
-  90% {
-    transform: translate3d(-2%, 4%, 0);
-    opacity: 0.40;
-  }
-}
-
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
 }
@@ -523,9 +449,7 @@ html[data-intro="veil"]::before {
   .card-float,
   .drift-x,
   .drift-y,
-  .sheen,
-  /* o ruído continua, parado: é textura, não movimento */
-  .tv-static::after {
+  .sheen {
     animation: none !important;
   }
   html {

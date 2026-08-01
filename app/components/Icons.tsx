@@ -113,43 +113,6 @@ function Loop({ color = "currentColor", className }: IconProps) {
   );
 }
 
-function Pin({ color = "currentColor", className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} style={{ color }} aria-hidden>
-      <path
-        d="M12 21.2c4.2-4.7 6.3-8.1 6.3-10.6a6.3 6.3 0 1 0-12.6 0c0 2.5 2.1 5.9 6.3 10.6z"
-        {...base}
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="10.4" r="2.4" {...base} />
-    </svg>
-  );
-}
-
-/**
- * Mandacaru — o cacto do sertão de Pernambuco. Traço mais grosso que o resto
- * do sistema (2.2 contra 1.5) porque aqui a linha É o corpo da planta: com
- * o traço fino padrão ele viraria um graveto.
- */
-function Cactus({ color = "currentColor", className }: IconProps) {
-  const trunk = {
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2.2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-  } as const;
-  return (
-    <svg viewBox="0 0 24 24" className={className} style={{ color }} aria-hidden>
-      {/* coluna central */}
-      <path d="M12 22V6.2" {...trunk} />
-      {/* braços em alturas diferentes — simétrico demais não parece planta */}
-      <path d="M12 16H9.3Q7.9 16 7.9 14.6V11.2" {...trunk} />
-      <path d="M12 12.9h2.7q1.4 0 1.4-1.4V8.3" {...trunk} />
-    </svg>
-  );
-}
-
 const ICONS = {
   agent: Agent,
   chat: Chat,
@@ -159,8 +122,6 @@ const ICONS = {
   layers: Layers,
   rocket: Rocket,
   loop: Loop,
-  pin: Pin,
-  cactus: Cactus,
 } as const;
 
 export type IconId = keyof typeof ICONS;

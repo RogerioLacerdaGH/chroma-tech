@@ -2,7 +2,6 @@ import { CircularGallery } from "./components/CircularGallery";
 import { ProcessFlow } from "./components/ProcessFlow";
 import { IntroGate } from "./components/IntroGate";
 import { SiteFieldGate } from "./components/SiteFieldGate";
-import { Icon } from "./components/Icons";
 import { SERVICES, WHATSAPP_URL } from "./components/content";
 
 export default function Home() {
@@ -164,7 +163,7 @@ function Hero() {
             </p>
             <a
               href="#servicos"
-              className="rise group inline-flex items-center gap-3 self-start py-1 font-mono text-[13px] tracking-[0.15em] whitespace-nowrap"
+              className="rise group inline-flex items-center gap-3 self-start py-1 font-mono text-[13px] tracking-[0.15em]"
               style={{ animationDelay: "0.35s" }}
             >
               <span className="rgb-split">VER OS SERVIÇOS</span>
@@ -194,9 +193,6 @@ function Hero() {
           </div>
         </div>
       </div>
-      {/* depois do conteúdo no DOM = pintado por cima dele: o chiado passa
-          sobre o texto, como numa TV mal sintonizada */}
-      <div className="tv-static" aria-hidden />
     </section>
   );
 }
@@ -395,15 +391,6 @@ function Footer() {
                 >
                   WhatsApp →
                 </a>
-              </li>
-              <li className="flex items-center gap-2 py-1.5">
-                <Icon id="pin" className="h-4 w-4 shrink-0" />
-                Caruaru - PE
-                <Icon
-                  id="cactus"
-                  color="#3bffa8"
-                  className="h-[18px] w-[18px] shrink-0"
-                />
               </li>
             </ul>
           </div>
