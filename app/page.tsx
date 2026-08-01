@@ -1,4 +1,5 @@
 import { CircularGallery } from "./components/CircularGallery";
+import { Clients } from "./components/Clients";
 import { ProcessFlow } from "./components/ProcessFlow";
 import { IntroGate } from "./components/IntroGate";
 import { SiteFieldGate } from "./components/SiteFieldGate";
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <ServicesSection />
+        <ClientsSection />
         <ProcessSection />
         <ContactSection />
       </main>
@@ -101,6 +103,9 @@ function Header() {
         <nav className="hidden items-center gap-8 font-mono text-[12px] tracking-[0.15em] text-muted md:flex">
           <a href="#servicos" className="rgb-split transition hover:text-text">
             SERVIÇOS
+          </a>
+          <a href="#clientes" className="rgb-split transition hover:text-text">
+            CLIENTES
           </a>
           <a href="#processo" className="rgb-split transition hover:text-text">
             PROCESSO
@@ -285,11 +290,29 @@ function ServicesSection() {
   );
 }
 
+function ClientsSection() {
+  return (
+    <section id="clientes" className="py-20 sm:py-28">
+      <SectionHead
+        index="02"
+        kicker="CLIENTES"
+        title={
+          <>
+            Trabalhos <span className="spectrum-text">no ar.</span>
+          </>
+        }
+        desc="Projetos entregues e publicados — clique para visitar."
+      />
+      <Clients />
+    </section>
+  );
+}
+
 function ProcessSection() {
   return (
     <section id="processo" className="py-20 sm:py-28">
       <SectionHead
-        index="02"
+        index="03"
         kicker="COMO FUNCIONA"
         title={
           <>

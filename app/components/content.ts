@@ -11,6 +11,18 @@ export type Service = {
   color: string;
 };
 
+export type Client = {
+  id: string;
+  name: string;
+  segment: string;
+  desc: string;
+  url: string;
+  /** print do site, caminho dentro de /public — passe por `asset()` para usar */
+  shot: string;
+  tags: string[];
+  color: string;
+};
+
 export type Step = {
   id: string;
   index: string;
@@ -59,6 +71,19 @@ export const SERVICES: Service[] = [
   },
 ];
 
+export const CLIENTS: Client[] = [
+  {
+    id: "sylvio-santos",
+    name: "Sylvio Santos",
+    segment: "Segurança eletrônica · Caruaru-PE",
+    desc: "Landing page para instalação e venda de câmeras, alarmes e cercas elétricas, com agendamento de visita técnica direto no WhatsApp.",
+    url: "https://rogeriolacerdagh.github.io/sylviosantos/",
+    shot: "/images/clientes/sylviosantos.webp",
+    tags: ["Landing Page", "Design", "WhatsApp"],
+    color: "#ff3b6b",
+  },
+];
+
 export const STEPS: Step[] = [
   {
     id: "diagnostico",
@@ -95,6 +120,15 @@ export const STEPS: Step[] = [
 ];
 
 export const WHATSAPP_URL = "https://wa.me/5581996577835";
+
+/**
+ * Prefixa um arquivo de /public com o basePath do deploy.
+ * O Next só faz isso sozinho em next/image — num `<img src>` comum o caminho
+ * sai cru e no GitHub Pages (site em /<repo>/) a imagem volta 404.
+ */
+export function asset(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
 
 /**
  * Pseudo-aleatório determinístico a partir de um índice + "sal".
