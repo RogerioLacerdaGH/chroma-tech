@@ -275,7 +275,7 @@ section[id] {
 
 
 /* ==================================================================
-   INTRO — prisma de vidro girando (WebGL/ogl) com o espectro da marca
+   INTRO — luz branca atravessa o prisma (WebGL/ogl) e vira o espectro
    ================================================================== */
 /* Sequência da abertura, dirigida por html[data-intro] em duas fases:
    "veil"   — do primeiro paint (script inline do layout, ANTES do paint,
@@ -336,34 +336,6 @@ html[data-intro="veil"]::before {
   display: block;
 }
 
-/* flash de luz quando o prisma acende — só arma quando a cena está pronta
-   (.go); delay curto pois o Prism já entra girando, sem "impacto" a esperar */
-.intro-flash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    45% 45% at 50% 50%,
-    rgba(255, 255, 255, 0.6),
-    transparent 70%
-  );
-  opacity: 0;
-}
-.intro-flash.go {
-  animation: intro-flash 1s ease-out 0.15s forwards;
-}
-@keyframes intro-flash {
-  0% {
-    opacity: 0;
-  }
-  16% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
 /* rodapé gigante com o nome — aparece já no começo da intro, com só um
    fade rápido, sem movimento; a luz/diamante contam a história sozinhos */
 .intro-footer {
@@ -380,7 +352,8 @@ html[data-intro="veil"]::before {
   line-height: 0.82;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  padding-bottom: env(safe-area-inset-bottom);
+  /* respiro da borda proporcional à letra, em qualquer tela */
+  padding-bottom: calc(0.14em + env(safe-area-inset-bottom));
   /* branco quente do site; o espectro fica só no span "chroma" (acento) */
   color: var(--text);
   pointer-events: none;
@@ -390,6 +363,31 @@ html[data-intro="veil"]::before {
    sem delay — os dois acendem juntos no primeiro frame do WebGL */
 .intro-footer.go {
   animation: intro-footer 0.7s ease forwards;
+}
+/* camada branca por cima do espectro que desliza e o revela da esquerda pra
+   direita. O delay casa com a saída do leque (T.fan em ui/Prism.tsx) */
+.intro-chroma {
+  background-image:
+    linear-gradient(90deg, transparent 42%, var(--text) 58%), var(--spectrum);
+  background-size:
+    240% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-footer.go .intro-chroma {
+  animation: intro-chroma 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1.05s forwards;
+}
+@keyframes intro-chroma {
+  to {
+    background-position:
+      0 0,
+      0 0;
+  }
 }
 @keyframes intro-footer {
   from {

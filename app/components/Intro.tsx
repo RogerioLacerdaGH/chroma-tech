@@ -4,10 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 /**
- * Intro de abertura: tela preta, um prisma de vidro girando devagar com o
- * espectro da marca já embutido no shader; depois o véu abre e revela o site.
+ * Intro de abertura: tela preta, um raio branco atravessa um prisma de vidro
+ * e sai como o espectro da marca; depois o véu abre e revela o site.
  *
- * SINCRONIA: o flash CSS e os timers do véu só disparam a partir do PRIMEIRO
+ * SINCRONIA: o nome no rodapé (CSS) e os timers do véu só disparam a partir do PRIMEIRO
  * frame renderizado do WebGL (onReady) — assim o carregamento do chunk ogl
  * nunca desalinha o que se vê.
  */
@@ -61,7 +61,7 @@ export function Intro() {
     };
   }, [play]);
 
-  // primeiro frame WebGL: dispara flash e timers do véu
+  // primeiro frame WebGL: dispara o nome e os timers do véu
   const handleReady = useCallback(() => {
     setReady(true);
   }, []);
@@ -109,14 +109,11 @@ export function Intro() {
         {play && <IntroScene onReady={handleReady} />}
       </div>
 
-      {/* flash no impacto — a animação só arma quando a cena está pronta */}
-      <div className={`intro-flash ${ready ? "go" : ""}`} />
-
-      {/* rodapé gigante: entra depois de luz -> refração.
-          "chroma" leva o espectro (chroma = cor, faz sentido literal) e
-          "tech" fica no branco do site — cor é acento, o prisma é quem brilha. */}
+      {/* rodapé gigante: nasce todo branco e "chroma" ganha o espectro no
+          instante em que a luz se abre no prisma (chroma = cor, literal);
+          "tech" fica no branco do site. */}
       <div className={`intro-footer ${ready ? "go" : ""}`} aria-hidden>
-        <span className="spectrum-text">chroma</span> tech
+        <span className="intro-chroma">chroma</span> tech
       </div>
 
       <button type="button" className="intro-skip" onClick={skip}>
