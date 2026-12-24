@@ -41,7 +41,7 @@ Construir sistemas web e produtos SaaS sob medida — do backend à interface �
 ## Identidade visual
 
 ### Conceito
-Luz, vidro e refração. A cor nunca é papel de parede — é **acento raro** que aparece nas bordas, refrações e interações. O fundo é escuro; o espectro é o momento de revelação.
+Luz, vidro e refração. O fundo é escuro e o espectro entra em **blocos de cor chapada** (cartões, faixas, botões), com texto escuro por cima. Sem brilho neon nem névoa colorida.
 
 ### Paleta
 

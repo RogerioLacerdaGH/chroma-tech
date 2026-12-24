@@ -6,73 +6,80 @@ import { ServiceCard } from "./Cards";
 
 /**
  * Galeria circular 3D (anel de cartas em rotateY + translateZ).
- * Gira sozinha devagar; arrastar na horizontal assume a rotação, com inércia
- * ao soltar. Cartas de costas ficam mais apagadas conforme o ângulo relativo
- * à câmera.
+ * Para de frente em cada carta — dá tempo de entender a cena — e então passa
+ * para a próxima. Arrastar na horizontal assume a rotação e, ao soltar, o anel
+ * encaixa na carta mais próxima do embalo. Os botões embaixo vão direto a um
+ * serviço.
+ *
+ * O anel é recuado pelo próprio raio, então a carta da frente fica em z = 0:
+ * escala 1, sem ampliação, texto nítido.
  *
  * A cena inteira é derivada da largura da carta, que por sua vez sai da
  * largura da tela — num celular o anel encolhe junto e a composição fica
  * idêntica à do desktop, só que em escala menor.
  *
  * A rotação NÃO passa por estado do React: um setState por frame re-renderiza
- * as 8 cartas (cada uma com vários gradientes) 60x por segundo, o que trava
- * a rolagem no celular. O rAF escreve direto no style do anel.
+ * as 8 cartas 60x por segundo, o que trava
+ * a rolagem no celular. O rAF escreve direto no style do anel; o estado só
+ * muda quando troca a carta da frente.
  */
 
 // Com só 4 serviços o anel ficaria vazio — repetimos a lista pra fechar o círculo.
 const RING = [...SERVICES, ...SERVICES];
+const ANGLE = 360 / RING.length;
 
 // graus de rotação por pixel arrastado
-const DRAG_SENSITIVITY = 0.35;
-// atrito da inércia por frame (0..1; maior = desliza mais longe)
-const FRICTION = 0.95;
+const DRAG_SENSITIVITY = 0.3;
+// quanto do embalo (graus/ms) vira distância ao soltar
+const THROW_MS = 160;
+// tempo parado de frente em cada carta
+const DWELL_MS = 3200;
+// constante de tempo do encaixe: maior = mais lento
+const EASE_MS = 190;
 
-// proporções originais da cena, todas relativas à largura da carta
-const CARD_RATIO = 380 / 280; // altura da carta
+// proporções da cena, todas relativas à largura da carta
+const CARD_RATIO = 1.32; // altura da carta
 const RADIUS_RATIO = 1.5; // raio do anel
-const PERSPECTIVE_RATIO = 2000 / 280; // distância da câmera
-const BOX_RATIO = 560 / 380; // altura da caixa / altura da carta
+const PERSPECTIVE_RATIO = 5; // distância da câmera
+const BOX_RATIO = 1.08; // altura da caixa / altura da carta
 
-const CARD_MAX = 280;
-const CARD_MIN = 170;
-/* fração da largura da tela que a carta pode ocupar. A perspectiva ainda
-   amplia a carta da frente em ~1.27x, então 0.58 vira ~0.74 na tela — sobra
-   margem para as vizinhas aparecerem nas beiradas. */
-const CARD_VW = 0.58;
+const CARD_MAX = 340;
+const CARD_MIN = 200;
+/* fração da largura da tela que a carta ocupa — sobra margem para as
+   vizinhas aparecerem nas beiradas */
+const CARD_VW = 0.72;
 
 const cardWidthFor = (w: number) =>
   Math.round(Math.min(CARD_MAX, Math.max(CARD_MIN, w * CARD_VW)));
+
+const mod = (n: number, m: number) => ((n % m) + m) % m;
 
 type Drag = {
   startX: number;
   startRotation: number;
   lastX: number;
   lastT: number;
+  velocity: number; // graus/ms
 };
 
-export function CircularGallery({
-  autoRotateSpeed = 0.02,
-}: {
-  /** Velocidade da rotação automática quando ninguém arrasta (graus/frame). */
-  autoRotateSpeed?: number;
-}) {
+export function CircularGallery() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const shadesRef = useRef<(HTMLDivElement | null)[]>([]);
   const rotationRef = useRef(0);
+  const targetRef = useRef(0);
+  const dwellRef = useRef(0); // ms parado na carta atual
   const dragRef = useRef<Drag | null>(null);
-  const velocityRef = useRef(0);
   const [dragging, setDragging] = useState(false);
+  const [active, setActive] = useState(0);
   // CARD_MAX no primeiro render (igual no servidor e no cliente); o tamanho
   // real entra no effect, antes da galeria aparecer na tela
   const [cardW, setCardW] = useState(CARD_MAX);
 
   const cardH = Math.round(cardW * CARD_RATIO);
   const radius = Math.round(cardW * RADIUS_RATIO);
-  const anglePerItem = 360 / RING.length;
-  // escala da tipografia da carta (ver CardShell): proporcional à largura,
-  // com piso pra não virar letra ilegível em tela estreita
-  const cardBase = Math.max(12.5, (cardW / CARD_MAX) * 16).toFixed(2);
+  // escala da tipografia da carta (ver CardShell): proporcional à largura
+  const cardBase = ((cardW / CARD_MAX) * 17).toFixed(2);
 
   // acompanha a largura disponível (rotação de tela, redimensionamento)
   useEffect(() => {
@@ -85,7 +92,6 @@ export function CircularGallery({
     return () => ro.disconnect();
   }, []);
 
-  // rotação automática + inércia do arrasto quando o ponteiro está solto.
   // Só roda com a galeria à vista: fora dela o rAF é puro gasto de bateria.
   useEffect(() => {
     const el = wrapRef.current;
@@ -97,32 +103,49 @@ export function CircularGallery({
     const apply = () => {
       const rotation = rotationRef.current;
       if (ringRef.current)
-        ringRef.current.style.transform = `rotateY(${rotation}deg)`;
-      const total = rotation % 360;
-      cardsRef.current.forEach((card, i) => {
-        if (!card) return;
-        const relative = (i * anglePerItem + total + 360) % 360;
-        const normalized = relative > 180 ? 360 - relative : relative;
-        card.style.opacity = String(Math.max(0.3, 1 - normalized / 180));
+        ringRef.current.style.transform = `translateZ(calc(var(--radius) * -1)) rotateY(${rotation}deg)`;
+      // longe da frente a carta escurece (sem ficar transparente: as de trás
+      // apareceriam através dela)
+      shadesRef.current.forEach((shade, i) => {
+        if (!shade) return;
+        const a = mod(i * ANGLE + rotation, 360);
+        const off = Math.min(a, 360 - a);
+        shade.style.opacity = String(Math.min(0.72, off / 190));
       });
+      setActive(mod(Math.round(-rotation / ANGLE), SERVICES.length));
     };
 
     let frame = 0;
-    const tick = () => {
+    let last = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last);
+      last = now;
       if (!dragRef.current) {
-        velocityRef.current *= FRICTION;
-        if (Math.abs(velocityRef.current) < 0.01) velocityRef.current = 0;
-        rotationRef.current +=
-          (reduceMotion ? 0 : autoRotateSpeed) + velocityRef.current;
-      }
-      apply();
+        const gap = targetRef.current - rotationRef.current;
+        if (Math.abs(gap) > 0.05) {
+          rotationRef.current += reduceMotion
+            ? gap
+            : gap * (1 - Math.exp(-dt / EASE_MS));
+          apply();
+        } else if (!reduceMotion) {
+          dwellRef.current += dt;
+          if (dwellRef.current > DWELL_MS) {
+            dwellRef.current = 0;
+            targetRef.current -= ANGLE;
+          }
+        }
+      } else apply();
       frame = requestAnimationFrame(tick);
     };
 
+    const start = () => {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
     apply();
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !frame) frame = requestAnimationFrame(tick);
+        if (entry.isIntersecting && !frame) start();
         else if (!entry.isIntersecting && frame) {
           cancelAnimationFrame(frame);
           frame = 0;
@@ -136,7 +159,7 @@ export function CircularGallery({
       io.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [autoRotateSpeed, anglePerItem]);
+  }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -145,8 +168,8 @@ export function CircularGallery({
       startRotation: rotationRef.current,
       lastX: e.clientX,
       lastT: performance.now(),
+      velocity: 0,
     };
-    velocityRef.current = 0;
     setDragging(true);
   };
 
@@ -155,21 +178,34 @@ export function CircularGallery({
     if (!drag) return;
     rotationRef.current =
       drag.startRotation + (e.clientX - drag.startX) * DRAG_SENSITIVITY;
-
-    // velocidade em graus/frame (~16.7ms) pra soltar com inércia
     const now = performance.now();
     const dt = now - drag.lastT;
-    if (dt > 0) {
-      velocityRef.current =
-        ((e.clientX - drag.lastX) * DRAG_SENSITIVITY * 16.7) / dt;
-    }
+    if (dt > 0)
+      drag.velocity = ((e.clientX - drag.lastX) * DRAG_SENSITIVITY) / dt;
     drag.lastX = e.clientX;
     drag.lastT = now;
   };
 
   const endDrag = () => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    // o embalo passa no máximo uma carta: arrasto brusco não vira roleta
+    const throwBy = Math.max(-ANGLE, Math.min(ANGLE, drag.velocity * THROW_MS));
+    const landing = rotationRef.current + throwBy;
+    targetRef.current = Math.round(landing / ANGLE) * ANGLE;
+    dwellRef.current = 0;
     dragRef.current = null;
     setDragging(false);
+  };
+
+  // vai ao serviço pelo caminho mais curto (cada um aparece 2x no anel)
+  const goTo = (i: number) => {
+    const n = SERVICES.length;
+    const front = Math.round(-targetRef.current / ANGLE);
+    const ahead = mod(i - front, n);
+    targetRef.current -= (ahead > n / 2 ? ahead - n : ahead) * ANGLE;
+    // escolha da pessoa: segura mais tempo antes de voltar a girar
+    dwellRef.current = -DWELL_MS;
   };
 
   return (
@@ -177,13 +213,16 @@ export function CircularGallery({
       <div
         role="region"
         aria-label="Galeria circular de serviços"
-        className={`relative mx-auto flex w-full max-w-5xl touch-pan-y items-center justify-center overflow-hidden select-none ${
+        className={`relative mx-auto flex w-full max-w-6xl touch-pan-y items-center justify-center overflow-hidden select-none ${
           dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
-        style={{
-          height: Math.round(cardH * BOX_RATIO),
-          perspective: `${Math.round(cardW * PERSPECTIVE_RATIO)}px`,
-        }}
+        style={
+          {
+            height: Math.round(cardH * BOX_RATIO),
+            perspective: `${Math.round(cardW * PERSPECTIVE_RATIO)}px`,
+            "--radius": `${radius}px`,
+          } as React.CSSProperties
+        }
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -192,16 +231,17 @@ export function CircularGallery({
         <div
           ref={ringRef}
           className="relative h-full w-full"
-          style={{ transformStyle: "preserve-3d" }}
+          style={{
+            transformStyle: "preserve-3d",
+            transform: "translateZ(calc(var(--radius) * -1))",
+          }}
         >
           {RING.map((service, i) => (
             <div
               key={`${service.id}-${i}`}
-              ref={(el) => {
-                cardsRef.current[i] = el;
-              }}
               role="group"
               aria-label={service.title}
+              aria-hidden={i >= SERVICES.length}
               className="absolute top-1/2 left-1/2"
               style={
                 {
@@ -209,21 +249,51 @@ export function CircularGallery({
                   height: cardH,
                   marginTop: -cardH / 2,
                   marginLeft: -cardW / 2,
-                  transform: `rotateY(${i * anglePerItem}deg) translateZ(${radius}px)`,
+                  transform: `rotateY(${i * ANGLE}deg) translateZ(var(--radius))`,
+                  transformStyle: "preserve-3d",
                   "--card-base": `${cardBase}px`,
                 } as React.CSSProperties
               }
             >
-              <ServiceCard service={service} delay={`${i * 0.7}s`} />
+              <div className="absolute inset-0 [backface-visibility:hidden]">
+                <ServiceCard service={service} />
+                <div
+                  ref={(el) => {
+                    shadesRef.current[i] = el;
+                  }}
+                  className="pointer-events-none absolute inset-0 rounded-2xl bg-base"
+                  style={{ opacity: i === 0 ? 0 : 0.6 }}
+                />
+              </div>
+              {/* verso liso: nada de texto espelhado no fundo do anel */}
+              <div
+                className="absolute inset-0 rounded-2xl border border-white/5 bg-[#0e0e13] [backface-visibility:hidden]"
+                style={{ transform: "rotateY(180deg)" }}
+              />
             </div>
           ))}
         </div>
       </div>
-      {/* no toque não existe cursor de "grab": a dica é o único sinal de que
-          o anel é arrastável */}
-      <p className="mt-4 text-center font-mono text-[10px] tracking-[0.2em] text-muted sm:hidden">
-        ← ARRASTE PARA GIRAR →
-      </p>
+
+      {/* índice visual: os quatro serviços de uma vez, sem esperar o giro */}
+      <div className="mx-auto mt-5 flex max-w-xl justify-center gap-5 px-4 sm:mt-7 sm:gap-9">
+        {SERVICES.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-label={`Ver ${s.title}`}
+            aria-pressed={active === i}
+            onClick={() => goTo(i)}
+            className="min-h-11 cursor-pointer border-b-2 text-[clamp(0.82rem,4vw,0.95rem)] font-medium transition-colors duration-300 hover:text-text sm:text-[1rem]"
+            style={{
+              borderColor: active === i ? s.color : "transparent",
+              color: active === i ? s.color : "var(--muted)",
+            }}
+          >
+            {s.short}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
