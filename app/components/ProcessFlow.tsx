@@ -2,62 +2,42 @@ import { STEPS, type Step } from "./content";
 import { WHATSAPP_PATH } from "./Icons";
 
 /**
- * Processo em quatro quadros, como uma tirinha: a mesma conversa nasce como
- * reclamação, vira rascunho, entra no ar e cresce. O desenho conta; o título
- * só dá nome. No celular os quadros empilham, cada um com o desenho ao lado.
+ * Processo em quatro quadros emendados, como uma tirinha: a mesma conversa
+ * nasce como reclamação, vira rascunho, entra no ar e cresce. Cada quadro é
+ * todo da sua cor. No celular empilham, com o desenho ao lado do texto.
  */
 export function ProcessFlow() {
   return (
-    <ol className="mx-auto grid max-w-7xl gap-3 px-5 sm:grid-cols-2 sm:gap-5 sm:px-6 lg:grid-cols-4">
-      {STEPS.map((step, i) => {
-        const Scene = SCENES[step.id];
-        return (
-          <li
-            key={step.id}
-            className="rise relative flex items-center gap-4 rounded-2xl border border-white/10 bg-surface p-3 sm:flex-col sm:items-stretch sm:gap-0 sm:p-3.5"
-            style={{
-              animationDelay: `${i * 0.12}s`,
-              // a seta de cada quadro passa por cima do quadro seguinte
-              zIndex: STEPS.length - i,
-            }}
-          >
-            <div
-              className="w-[42%] shrink-0 overflow-hidden rounded-lg sm:w-full"
+    <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <ol className="grid overflow-hidden rounded-2xl text-base sm:grid-cols-2 lg:grid-cols-4">
+        {STEPS.map((step, i) => {
+          const Scene = SCENES[step.id];
+          return (
+            <li
+              key={step.id}
+              className="flex items-center gap-4 px-4 py-4 sm:flex-col sm:items-stretch sm:gap-2 sm:px-6 sm:pt-4 sm:pb-7"
               style={{ background: step.color }}
             >
-              <svg viewBox="0 0 200 150" className="block w-full" aria-hidden>
+              <svg
+                viewBox="0 0 200 150"
+                className="block w-[36%] shrink-0 sm:w-full"
+                aria-hidden
+              >
                 <Scene />
               </svg>
-            </div>
-            <h3 className="font-display flex-1 text-[1.15rem] leading-tight font-semibold text-white sm:mt-3.5 sm:mb-1">
-              <span className="mr-2" style={{ color: step.color }}>
-                {i + 1}
-              </span>
-              {step.title}
-            </h3>
-
-            {/* seta pro próximo quadro: pra baixo no celular, pro lado no desktop */}
-            {i < STEPS.length - 1 && (
-              <span
-                aria-hidden
-                className="absolute -bottom-[1.35rem] left-[21%] z-[1] grid h-7 w-7 place-items-center rounded-full border border-white/15 bg-[#26262d] text-text sm:hidden lg:top-[38%] lg:-right-[1.5rem] lg:bottom-auto lg:left-auto lg:grid"
-              >
-                <svg viewBox="0 0 16 16" className="h-4 w-4 rotate-90 lg:rotate-0">
-                  <path
-                    d="M3 8h9M8.5 4.2 12.3 8l-3.8 3.8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            )}
-          </li>
-        );
-      })}
-    </ol>
+              <div className="flex-1">
+                <h3 className="font-display text-[1.2rem] leading-tight font-bold sm:text-[1.3rem]">
+                  {i + 1}. {step.title}
+                </h3>
+                <p className="mt-1.5 text-[1rem] leading-snug font-medium sm:mt-2 sm:text-[1.05rem]">
+                  {step.desc}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

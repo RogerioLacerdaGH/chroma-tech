@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SERVICES } from "./content";
+import { SERVICES, whatsappUrl } from "./content";
 import { ServiceCard } from "./Cards";
+import { Icon } from "./Icons";
 
 /**
  * Galeria circular 3D (anel de cartas em rotateY + translateZ).
  * Para de frente em cada carta — dá tempo de entender a cena — e então passa
  * para a próxima. Arrastar na horizontal assume a rotação e, ao soltar, o anel
- * encaixa na carta mais próxima do embalo. Os botões embaixo vão direto a um
- * serviço.
+ * encaixa na carta mais próxima do embalo. A lista ao lado mostra os
+ * quatro serviços o tempo todo, vai direto a um deles e troca o botão.
  *
  * O anel é recuado pelo próprio raio, então a carta da frente fica em z = 0:
  * escala 1, sem ampliação, texto nítido.
@@ -47,7 +48,7 @@ const CARD_MAX = 340;
 const CARD_MIN = 200;
 /* fração da largura da tela que a carta ocupa — sobra margem para as
    vizinhas aparecerem nas beiradas */
-const CARD_VW = 0.72;
+const CARD_VW = 0.8;
 
 const cardWidthFor = (w: number) =>
   Math.round(Math.min(CARD_MAX, Math.max(CARD_MIN, w * CARD_VW)));
@@ -64,6 +65,7 @@ type Drag = {
 
 export function CircularGallery() {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const shadesRef = useRef<(HTMLDivElement | null)[]>([]);
   const rotationRef = useRef(0);
@@ -83,7 +85,7 @@ export function CircularGallery() {
 
   // acompanha a largura disponível (rotação de tela, redimensionamento)
   useEffect(() => {
-    const el = wrapRef.current;
+    const el = stageRef.current;
     if (!el) return;
     const measure = () => setCardW(cardWidthFor(el.clientWidth));
     measure();
@@ -205,12 +207,16 @@ export function CircularGallery() {
     const ahead = mod(i - front, n);
     targetRef.current -= (ahead > n / 2 ? ahead - n : ahead) * ANGLE;
     // escolha da pessoa: segura mais tempo antes de voltar a girar
-    dwellRef.current = -DWELL_MS;
+    dwellRef.current = -3 * DWELL_MS;
   };
 
   return (
-    <div ref={wrapRef} className="w-full">
+    <div
+      ref={wrapRef}
+      className="mx-auto w-full max-w-7xl lg:grid lg:grid-cols-[23rem_minmax(0,1fr)] lg:items-center lg:gap-6 lg:px-6"
+    >
       <div
+        ref={stageRef}
         role="region"
         aria-label="Galeria circular de serviços"
         className={`relative mx-auto flex w-full max-w-6xl touch-pan-y items-center justify-center overflow-hidden select-none ${
@@ -275,24 +281,45 @@ export function CircularGallery() {
         </div>
       </div>
 
-      {/* índice visual: os quatro serviços de uma vez, sem esperar o giro */}
-      <div className="mx-auto mt-5 flex max-w-xl justify-center gap-5 px-4 sm:mt-7 sm:gap-9">
-        {SERVICES.map((s, i) => (
-          <button
-            key={s.id}
-            type="button"
-            aria-label={`Ver ${s.title}`}
-            aria-pressed={active === i}
-            onClick={() => goTo(i)}
-            className="min-h-11 cursor-pointer border-b-2 text-[clamp(0.82rem,4vw,0.95rem)] font-medium transition-colors duration-300 hover:text-text sm:text-[1rem]"
-            style={{
-              borderColor: active === i ? s.color : "transparent",
-              color: active === i ? s.color : "var(--muted)",
-            }}
-          >
-            {s.short}
-          </button>
-        ))}
+      {/* os quatro serviços sempre à vista, sem esperar o giro */}
+      <div className="mt-6 grid grid-cols-2 gap-2.5 px-5 sm:px-6 lg:order-first lg:mt-0 lg:grid-cols-1 lg:px-0">
+        {SERVICES.map((s, i) => {
+          const on = active === i;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => goTo(i)}
+              className="min-h-14 cursor-pointer rounded-xl px-3.5 py-3 text-left transition-colors duration-300 lg:px-5 lg:py-4"
+              style={{
+                background: on ? s.color : "var(--surface)",
+                color: on ? "var(--base)" : "#b4b4bd",
+              }}
+            >
+              <span
+                className="font-display block text-[1.02rem] leading-tight font-bold lg:text-[1.3rem]"
+                style={{
+                  color: on ? undefined : `color-mix(in srgb, ${s.color} 82%, white)`,
+                }}
+              >
+                {s.title}
+              </span>
+              <span className="mt-1 hidden text-[1rem] leading-snug font-medium lg:block">
+                {s.desc}
+              </span>
+            </button>
+          );
+        })}
+        <a
+          href={whatsappUrl(SERVICES[active].message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="col-span-full mt-1 flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-text px-6 font-semibold text-base transition hover:opacity-90 lg:mt-3"
+        >
+          <Icon id="whatsapp" className="h-5 w-5" />
+          {SERVICES[active].cta}
+        </a>
       </div>
     </div>
   );

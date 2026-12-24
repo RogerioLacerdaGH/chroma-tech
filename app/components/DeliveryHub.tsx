@@ -101,7 +101,7 @@ export function DeliveryHub() {
                 <span className="min-w-0 flex-1 px-3 py-2.5 leading-tight">
                   <span className="block truncate font-semibold">{order.item}</span>
                   <span className="mt-1 block text-[0.82rem] text-[#6b6b75]">
-                    {app.name} · {stage}
+                    {app.name}, {stage.toLowerCase()}
                   </span>
                 </span>
                 <span className="self-center pr-3 font-semibold whitespace-nowrap">

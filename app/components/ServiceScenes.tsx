@@ -73,7 +73,7 @@ function SystemScene() {
           >
             <span>
               <span className="block font-semibold">{item}</span>
-              <span className="flex items-center gap-[0.3em] text-[0.86em] text-[#1a8f4c]">
+              <span className="flex items-center gap-[0.3em] text-[0.86em] text-[#167a41]">
                 <Icon id="receipt" className="h-[1.2em] w-[1.2em]" />
                 Nota emitida
               </span>

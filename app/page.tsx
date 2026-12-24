@@ -6,7 +6,13 @@ import { WhatsAppDemo } from "./components/WhatsAppDemo";
 import { Icon } from "./components/Icons";
 import { IntroGate } from "./components/IntroGate";
 import { SiteFieldGate } from "./components/SiteFieldGate";
-import { SERVICES, WHATSAPP_URL } from "./components/content";
+import {
+  asset,
+  FOUNDER_PHOTO,
+  PHONE_LABEL,
+  SERVICES,
+  whatsappUrl,
+} from "./components/content";
 
 export default function Home() {
   return (
@@ -95,8 +101,8 @@ function Prism() {
 function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-base/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
-        <a href="#top" className="flex min-w-0 items-center gap-2 py-1 sm:gap-2.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3.5">
+        <a href="#top" className="flex min-h-11 min-w-0 items-center gap-2 sm:gap-2.5">
           <Prism />
           {/* no celular o nome encolhe para o botão de WhatsApp caber na
               mesma linha sem empurrar o header para fora da tela */}
@@ -119,12 +125,13 @@ function Header() {
           </a>
         </nav>
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 rounded-full border border-white/15 px-3.5 py-2 text-[0.9rem] font-medium whitespace-nowrap transition hover:border-white/40 sm:px-4"
+          className="flex min-h-11 shrink-0 items-center rounded-full border border-white/15 px-3.5 text-[0.9rem] font-medium whitespace-nowrap transition hover:border-white/40 sm:px-4"
         >
-          <span className="max-[379px]:hidden">Falar no </span>WhatsApp
+          <span className="whitespace-pre max-[379px]:hidden">Falar no </span>
+          WhatsApp
         </a>
       </div>
     </header>
@@ -139,11 +146,11 @@ function Hero() {
          com 100vh o conteúdo fica sempre um pedaço abaixo da dobra.
          overflow-x-clip, não overflow-hidden — este último cortaria o que
          passasse da altura da tela. */
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip px-5 pt-[5.25rem] pb-14 sm:px-6 sm:pt-24 sm:pb-20"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip pt-[5.25rem] pb-14 sm:pt-24 sm:pb-20"
     >
-      {/* no celular a ordem é título -> demonstração -> botão; no desktop a
-          demonstração ocupa a coluna da direita inteira */}
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-[1fr_minmax(0,36rem)] lg:gap-y-10">
+      {/* título -> botão -> demonstração: no celular o botão aparece sem rolar;
+          no desktop a demonstração ocupa a coluna da direita inteira */}
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-12 gap-y-5 px-5 sm:px-6 lg:grid-cols-[1fr_minmax(0,36rem)] lg:gap-y-10">
         <div className="lg:self-end">
           <h1
             className="kinetic"
@@ -171,18 +178,11 @@ function Hero() {
         </div>
 
         <div
-          className="rise lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
-          style={{ animationDelay: "0.3s" }}
-        >
-          <WhatsAppDemo />
-        </div>
-
-        <div
-          className="rise flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 lg:self-start"
+          className="rise flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 lg:col-start-1 lg:row-start-2 lg:self-start"
           style={{ animationDelay: "0.4s" }}
         >
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 rounded-full bg-spec-3 px-7 py-3.5 text-[1rem] font-semibold whitespace-nowrap text-base transition hover:opacity-90"
@@ -192,10 +192,17 @@ function Hero() {
           </a>
           <a
             href="#servicos"
-            className="py-2 text-center text-[1rem] text-muted transition hover:text-text"
+            className="hidden min-h-11 items-center text-[1rem] text-muted transition hover:text-text sm:inline-flex"
           >
             Ver os serviços
           </a>
+        </div>
+
+        <div
+          className="rise lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
+          style={{ animationDelay: "0.3s" }}
+        >
+          <WhatsAppDemo />
         </div>
       </div>
     </section>
@@ -294,7 +301,9 @@ function DeliverySection() {
             Chega de tablet para cada aplicativo.
           </p>
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl(
+              "Oi, Rogério! Vi o site da Chroma e quero juntar os pedidos do meu delivery.",
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-7 flex items-center justify-center gap-2.5 rounded-full bg-base px-7 py-3.5 text-[1rem] font-semibold text-text transition hover:opacity-90 sm:inline-flex"
@@ -313,8 +322,8 @@ function ClientsSection() {
   return (
     <section id="clientes" className="py-20 sm:py-28">
       <SectionHead
-        title="Trabalhos no ar."
-        desc="Projetos entregues e publicados. Clique para visitar."
+        title="Feito pela Chroma."
+        desc="Site de um cliente, do desenho ao agendamento pelo WhatsApp."
       />
       <Clients />
     </section>
@@ -333,39 +342,53 @@ function ProcessSection() {
   );
 }
 
+/* letreiro de comércio: quem atende e o número, grande */
 function ContactSection() {
   return (
-    <section id="contato" className="relative bg-spec-3 py-20 text-base sm:py-28">
+    <section id="contato" className="relative bg-spec-3 py-16 text-base sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <h2
-          className="kinetic max-w-4xl"
-          style={{ fontSize: "clamp(1.75rem, 5vw, 3.6rem)" }}
-        >
-          Tem um processo repetitivo que dá pra automatizar?
-        </h2>
-        <p className="mt-5 max-w-xl leading-relaxed font-medium sm:mt-6 sm:text-lg">
-          Mensagem no WhatsApp, o Rogério responde pessoalmente. Sem
-          compromisso, NDA se precisar.
-        </p>
-        {/* no celular o botão ocupa a linha inteira: é a ação principal da
-            página e vira um alvo de toque que não tem erro */}
-        <div className="mt-8 flex flex-col items-stretch gap-4 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-base px-7 py-3.5 text-[1rem] font-semibold text-text transition hover:opacity-90"
-          >
-            <Icon id="whatsapp" className="h-5 w-5" />
-            Mandar mensagem
-          </a>
-          <a
-            href="#servicos"
-            className="py-2 text-center text-[1rem] font-medium underline-offset-4 transition hover:underline sm:py-0"
-          >
-            Ver os serviços
-          </a>
+        <div className="flex items-start justify-between gap-6 sm:gap-16">
+          <div>
+            <h2
+              className="kinetic"
+              style={{ fontSize: "clamp(2.1rem, 5vw, 3.6rem)" }}
+            >
+              Fale direto com o Rogério.
+            </h2>
+            <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed font-medium text-pretty sm:mt-5 sm:text-xl">
+              Conte o que toma seu tempo todo dia. Sou eu que leio, respondo e
+              faço o sistema. Sem compromisso.
+            </p>
+          </div>
+          {FOUNDER_PHOTO && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={asset(FOUNDER_PHOTO)}
+              alt="Rogério Lacerda"
+              width={480}
+              height={480}
+              loading="lazy"
+              className="aspect-square w-[6.2rem] shrink-0 rounded-2xl object-cover sm:w-60"
+            />
+          )}
         </div>
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-display mt-7 block text-[12.1vw] leading-none font-bold tracking-[-0.035em] whitespace-nowrap underline-offset-[0.12em] hover:underline hover:decoration-[0.04em] sm:mt-10 sm:text-[min(11.5vw,10.4rem)]"
+        >
+          {PHONE_LABEL}
+        </a>
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-7 flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-base px-8 text-[1.05rem] font-semibold text-text transition hover:opacity-90 sm:mt-11 sm:inline-flex"
+        >
+          <Icon id="whatsapp" className="h-5 w-5" />
+          Chamar no WhatsApp
+        </a>
       </div>
     </section>
   );
@@ -384,7 +407,7 @@ function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Agentes de IA, automações e sistemas sob medida.
+              Robôs de WhatsApp, sistemas e sites sob medida.
             </p>
           </div>
           <div>
@@ -396,7 +419,7 @@ function Footer() {
                 <li key={s.id}>
                   <a
                     href="#servicos"
-                    className="inline-block py-1.5 transition hover:text-text"
+                    className="inline-flex min-h-11 items-center transition hover:text-text sm:min-h-8"
                   >
                     {s.title}
                   </a>
@@ -411,12 +434,12 @@ function Footer() {
             <ul className="mt-3 flex flex-col text-sm text-muted">
               <li>
                 <a
-                  href={WHATSAPP_URL}
+                  href={whatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-1.5 transition hover:text-text"
+                  className="inline-flex min-h-11 items-center transition hover:text-text sm:min-h-8"
                 >
-                  WhatsApp →
+                  {PHONE_LABEL}
                 </a>
               </li>
             </ul>

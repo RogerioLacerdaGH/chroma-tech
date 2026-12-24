@@ -18,7 +18,7 @@ const SYSTEMS = [
   { id: "box", name: "Estoque", result: "3 no 42", color: "#ff3b6b", on: 2, done: 3 },
   { id: "pix", name: "Pagamento", result: "Pago", color: "#ffb03b", on: 5, done: 6 },
   { id: "receipt", name: "Nota fiscal", result: "Emitida", color: "#3b9eff", on: 7, done: 8 },
-  { id: "calendar", name: "Agenda", result: "Sexta, 14h", color: "#a83bff", on: 9, done: 10 },
+  { id: "calendar", name: "Agenda", result: "Sexta, 14h", color: "#ad46ff", on: 9, done: 10 },
 ] as const;
 
 // duração de cada passo, em ms; no último a conversa fica pronta na tela
@@ -90,7 +90,7 @@ const WA = {
   wall: "#efeae2",
   mine: "#d9fdd3",
   ink: "#111b21",
-  meta: "#667781",
+  meta: "#596872",
   tick: "#53bdeb",
 };
 
@@ -99,7 +99,7 @@ function Phone({ step }: { step: number }) {
   return (
     <div
       aria-hidden
-      className="flex h-[17.5rem] flex-col overflow-hidden rounded-[1.4rem] sm:h-[38rem] sm:min-w-0 sm:flex-1 sm:rounded-[2.4rem] sm:border-[7px] sm:border-[#26262d]"
+      className="flex h-[17.5rem] flex-col overflow-hidden rounded-[1.4rem] sm:h-[40rem] sm:min-w-0 sm:flex-1 sm:rounded-[2.4rem] sm:border-[7px] sm:border-[#26262d]"
       style={{ background: WA.wall, color: WA.ink }}
     >
       <div className="flex items-center gap-2.5 bg-white px-3.5 py-2 sm:pt-3.5 sm:pb-2.5">
@@ -130,7 +130,7 @@ function Phone({ step }: { step: number }) {
               alt=""
               width={760}
               height={628}
-              className="-mx-1.5 -mt-0.5 mb-1.5 block h-[7.5rem] w-[calc(100%+0.75rem)] max-w-none rounded-md bg-white object-cover sm:h-[8.5rem]"
+              className="-mx-1.5 -mt-0.5 mb-1.5 block h-[7.5rem] w-[calc(100%+0.75rem)] max-w-none rounded-md bg-white object-contain sm:h-[7.4rem]"
             />
             oii, tem esse no 42?
           </Bubble>
@@ -382,9 +382,9 @@ function System({
   const ok = step >= done;
   return (
     // o respiro é padding (não gap) pra o centro bater com SLOT
-    <div aria-hidden className="min-w-0 flex-1 px-1 sm:flex sm:items-center sm:px-0">
+    <div aria-hidden className="min-w-0 flex-1 px-0.5 sm:flex sm:items-center sm:px-0">
       <div
-        className="flex h-full w-full flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-center transition-colors duration-300 sm:h-auto sm:flex-row sm:gap-3 sm:px-3.5 sm:py-3.5 sm:text-left"
+        className="flex h-full w-full flex-col items-center gap-1.5 rounded-xl border px-0.5 py-2.5 text-center transition-colors duration-300 sm:h-auto sm:flex-row sm:gap-3 sm:px-3.5 sm:py-3.5 sm:text-left"
         style={{
           background: lit ? color : "var(--surface)",
           borderColor: lit ? color : "rgba(255,255,255,0.1)",
@@ -397,10 +397,10 @@ function System({
           <Icon id={id} className="h-6 w-6 sm:h-7 sm:w-7" />
         </span>
         <span>
-          <span className="block text-[clamp(0.6rem,2.9vw,0.72rem)] leading-none font-semibold whitespace-nowrap sm:text-[0.95rem]">
+          <span className="block text-[clamp(0.6rem,3.1vw,0.8rem)] leading-none font-semibold whitespace-nowrap sm:text-[0.95rem]">
             {name}
           </span>
-          <span className="mt-1.5 block text-[clamp(0.56rem,2.7vw,0.68rem)] leading-none font-medium whitespace-nowrap sm:text-[0.82rem]">
+          <span className="mt-1.5 block text-[clamp(0.58rem,3vw,0.76rem)] leading-none font-medium whitespace-nowrap sm:text-[0.82rem]">
             {ok ? result : lit ? "consultando" : "\u00a0"}
           </span>
         </span>

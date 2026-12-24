@@ -20,10 +20,33 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// endereço público: imagem de compartilhamento só funciona com URL absoluta
+const SITE_URL = "https://rogeriolacerdagh.github.io/chroma-tech/";
+const TITLE = "Chroma Tech: robô de WhatsApp, sistemas e sites";
+const DESCRIPTION =
+  "Atende, vende, cobra e emite a nota sozinho. Fale direto com o Rogério no WhatsApp.";
+
 export const metadata: Metadata = {
-  title: "Chroma Tech — Agentes de IA e automação sob medida",
-  description:
-    "Agentes de IA, chatbots, automações e sistemas sob medida — do backend à interface. Contato direto com o fundador.",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Chroma Tech",
+    url: SITE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: `${SITE_URL}images/og.jpg`,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Seu WhatsApp atende e vende sozinho.",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
